@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+def source = file('MainActivity.java').getText('UTF-8')
+def matcher = source =~ /(?m)^\s*package\s+([\w.]+)\s*;/
+
+if (!matcher.find()) {
+    throw new GradleException('Java paket adi bulunamadi.')
+}
+
+def appPackage = matcher.group(1)
+
+android {
+    namespace appPackage
+    compileSdk 35
+
+    defaultConfig {
+        applicationId appPackage
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+
+        manifestPlaceholders = [
+            launcherActivity: appPackage + '.MainActivity'
+        ]
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['.']
+            java.include 'MainActivity.java'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
