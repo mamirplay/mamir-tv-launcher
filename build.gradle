@@ -2,7 +2,8 @@ plugins {
     id 'com.android.application' version '8.7.3'
 }
 
-def source = file('MainActivity.java').getText('UTF-8')
+def mainJava = file('MainActivity.java')
+def source = mainJava.getText('UTF-8')
 def matcher = source =~ /(?m)^\s*package\s+([\w.]+)\s*;/
 
 if (!matcher.find()) {
@@ -10,6 +11,12 @@ if (!matcher.find()) {
 }
 
 def appPackage = matcher.group(1)
+def stagedJava = layout.buildDirectory.dir('mamir-java').get().asFile
+
+def prepareLauncherSource = tasks.register('prepareLauncherSource', Copy) {
+    from mainJava
+    into stagedJava
+}
 
 android {
     namespace appPackage
@@ -30,8 +37,7 @@ android {
     sourceSets {
         main {
             manifest.srcFile 'AndroidManifest.xml'
-            java.srcDirs = ['.']
-            java.include 'MainActivity.java'
+            java.setSrcDirs([stagedJava])
         }
     }
 
@@ -39,4 +45,8 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    dependsOn prepareLauncherSource
 }
