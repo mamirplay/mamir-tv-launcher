@@ -570,7 +570,14 @@ best.focus()
 });
 
 requestAnimationFrame(()=>document.querySelector('.hit').focus());
+function refreshWeather(){
+    if(window.Mamir && typeof Mamir.weather === 'function'){
+        Mamir.weather();
+    }
+}
 
+setTimeout(refreshWeather, 2000);
+setInterval(refreshWeather, 900000);
 </script>
 </body>
 </html>
