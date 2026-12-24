@@ -1,14 +1,25 @@
-plugins { id 'com.android.application' }
+plugins {
+    id 'com.android.application'
+}
+
 android {
     namespace 'com.mamir.tv'
     compileSdk 35
+
     defaultConfig {
         applicationId 'com.mamir.tv'
         minSdk 23
         targetSdk 32
-        versionCode 1
-        versionName '1.0-deneme'
+        versionCode 2
+        versionName '1.0.2'
     }
+
+    sourceSets {
+        main {
+            assets.srcDirs = ['src/main/assets', '../src/main/assets']
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
