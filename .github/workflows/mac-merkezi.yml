@@ -1,0 +1,218 @@
+name: MAMIR TV Mac Verisi
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: mamir-sports-publish
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Güncel futbol verisini hazırla
+        env:
+          SPORTAPI_KEY: ${{ secrets.SPORTAPI_KEY }}
+        run: |
+          python3 - "$RUNNER_TEMP/mamir-sports.json" <<'PY'
+          import json, os, sys
+          from datetime import date, datetime, timezone, time
+          from pathlib import Path
+          from urllib.parse import quote
+          from urllib.request import Request, urlopen
+          from zoneinfo import ZoneInfo
+
+          TR = ZoneInfo("Europe/Istanbul")
+          CET = ZoneInfo("Europe/Paris")
+          MONTHS = ("Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara")
+          SOURCE = "SportAPI"
+          ENDPOINT = "https://sportapi.ai/api/"
+          KEY = os.environ.get("SPORTAPI_KEY", "").strip()
+          FINISHED = {"FT","AET","PENS","FINISHED"}
+          SCHEDULED = {"SCHEDULED","NS","NOT STARTED","TIMED"}
+
+          def call(path):
+              if not KEY:
+                  raise RuntimeError("SPORTAPI_KEY GitHub Secrets'a tanımlanmalı.")
+              req = Request(ENDPOINT + path, headers={"X-Api-Key": KEY, "Accept":"application/json"})
+              with urlopen(req, timeout=25) as resp:
+                  payload = json.load(resp)
+              if not payload.get("success"):
+                  raise RuntimeError("Veri sağlayıcı başarılı yanıt vermedi: " + path)
+              return payload
+
+          def date_label(d, with_time=False):
+              return f"{d.day} {MONTHS[d.month - 1]}" + (f" · {d:%H:%M}" if with_time else "")
+
+          def local_datetime(m):
+              raw = m.get("kickoff_utc")
+              if raw:
+                  d = datetime.fromisoformat(raw.replace("Z","+00:00"))
+                  return d.replace(tzinfo=timezone.utc).astimezone(TR) if not d.tzinfo else d.astimezone(TR)
+              raw = m.get("datetime")
+              if raw and len(raw) > 10:
+                  d = datetime.fromisoformat(raw.replace("Z","+00:00"))
+                  return (d.replace(tzinfo=CET) if not d.tzinfo else d).astimezone(TR)
+              return None
+
+          def label_name(n):
+              return {
+                  "Turkish Super Lig":"Süper Lig",
+                  "UEFA Champions League":"Şampiyonlar Ligi",
+                  "Turkish Cup":"Türkiye Kupası",
+                  "Turkish Super Cup":"Süper Kupa"
+              }.get(n,n or "—")
+
+          def name(n):
+              return {
+                  "Galatasaray SK":"Galatasaray",
+                  "Manchester City":"Man. City"
+              }.get(n,n or "—")
+
+          def table_rows(payload, label):
+              rows = payload.get("data") or []
+              values = []
+              for i in rows:
+                  if not isinstance(i.get("team"),dict):
+                      raise ValueError("Takım bilgisi yok: "+label)
+                  team=i["team"]
+                  fields=["position","played","won","draw","lost","goals_for","goals_against","goal_difference","points"]
+                  if any(i.get(f) is None for f in fields):
+                      raise ValueError("Eksik sütun: "+label)
+                  p,o,g,b,m,ag,yg,av,points=[int(i[f]) for f in fields]
+                  if o != g+b+m or av != ag-yg:
+                      raise ValueError("Tutarsız puan tablosu: "+label)
+                  values.append([p,name(team.get("short_name") or team.get("name")),o,g,b,m,ag,yg,f"{av:+d}" if av else "0",points])
+              if not values:
+                  raise ValueError("Puan tablosu boş: "+label)
+              return sorted(values,key=lambda r:r[0])
+
+          def normalize(team_payload, league_payload, champions_payload, now=None):
+              now=now or datetime.now(TR)
+              league=table_rows(league_payload,"Süper Lig")
+              champions=table_rows(champions_payload,"Şampiyonlar Ligi")
+
+              position=next((i for i,r in enumerate(champions) if "galatasaray" in r[1].lower()),None)
+              if position is None:
+                  raise ValueError("Şampiyonlar Ligi tablosunda Galatasaray bulunamadı.")
+              start=max(0,min(position-2,len(champions)-5))
+
+              def status(m):
+                  return str(m.get("status","")).upper()
+
+              recent=[
+                  m for m in team_payload.get("results",[])
+                  if status(m) in FINISHED
+                  and m.get("home_score") is not None
+                  and m.get("away_score") is not None
+                  and m.get("date")
+              ]
+              recent.sort(key=lambda m:m["date"],reverse=True)
+
+              upcoming=[
+                  m for m in team_payload.get("upcoming",[])
+                  if status(m) in SCHEDULED and m.get("date")
+              ]
+              upcoming=[
+                  m for m in upcoming
+                  if date.fromisoformat(m["date"][:10])>=now.date()
+              ]
+              upcoming.sort(key=lambda m:m.get("datetime") or m["date"])
+
+              if len(recent)<3:
+                  raise ValueError("Kaynakta son üç maç eksik.")
+              if not upcoming:
+                  raise ValueError("Kaynakta yaklaşan maç yok.")
+
+              def finished(m):
+                  d=local_datetime(m) or datetime.combine(date.fromisoformat(m["date"][:10]),time(),TR)
+                  return [
+                      date_label(d),
+                      name(m["home_team"]),
+                      f"{m['home_score']}–{m['away_score']}",
+                      name(m["away_team"])
+                  ]
+
+              def fixture(m):
+                  d=local_datetime(m)
+                  return [
+                      date_label(d,True) if d else date_label(date.fromisoformat(m["date"][:10])),
+                      f"{name(m['home_team'])} – {name(m['away_team'])}",
+                      label_name(m.get("league_name"))
+                  ]
+
+              n=upcoming[0]
+              kickoff=local_datetime(n)
+
+              return {
+                  "example":False,
+                  "source":SOURCE,
+                  "updatedAt":now.astimezone(timezone.utc).isoformat(),
+                  "league":league[:5],
+                  "champions":champions[start:start+5],
+                  "recent":[finished(m) for m in recent[:3]],
+                  "next":{
+                      "competition":label_name(n.get("league_name")),
+                      "home":name(n["home_team"]),
+                      "away":name(n["away_team"]),
+                      "date":kickoff.isoformat() if kickoff else "",
+                      "dateLabel":date_label(date.fromisoformat(n["date"][:10])),
+                      "broadcast":str(n.get("broadcast") or "")
+                  },
+                  "future":[fixture(m) for m in upcoming[1:4]]
+              }
+
+          def main():
+              team=call("teams/slug/galatasaray")
+              league=team.get("team",{}).get("league",{})
+              if not league.get("id"):
+                  raise ValueError("Galatasaray lig bilgisi bulunamadı.")
+
+              available=call("standings/leagues").get("data",[])
+              ucl=next((x for x in available if str(x.get("name","")).lower() in {"uefa champions league","champions league"}),None)
+              if not ucl or not ucl.get("id"):
+                  raise ValueError("Şampiyonlar Ligi bulunamadı.")
+
+              result=normalize(
+                  team,
+                  call("standings/"+quote(str(league["id"]))),
+                  call("standings/"+quote(str(ucl["id"])))
+              )
+
+              dest=Path(sys.argv[1])
+              dest.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+              print("Maç verisi oluşturuldu.")
+
+          if __name__ == "__main__":
+              main()
+          PY
+
+      - name: Maç verisini yayınla
+        shell: bash
+        run: |
+          set -euo pipefail
+          publish="$RUNNER_TEMP/mamir-data-tree"
+
+          if git ls-remote --exit-code --heads origin refs/heads/sports-data >/dev/null; then
+            git fetch origin refs/heads/sports-data
+            git worktree add --detach "$publish" FETCH_HEAD
+          else
+            git worktree add --detach "$publish" HEAD
+            git -C "$publish" switch --orphan mamir-sports-initial
+          fi
+
+          cp "$RUNNER_TEMP/mamir-sports.json" "$publish/mamir-sports.json"
+
+          git -C "$publish" config user.name "MAMIR TV"
+          git -C "$publish" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$publish" add -- mamir-sports.json
+
+          if ! git -C "$publish" diff --cached --quiet; then
+            git -C "$publish" commit -m "Mac verisini guncelle"
+            git -C "$publish" push origin HEAD:refs/heads/sports-data
+          fi
+
+          echo "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/sports-data/mamir-sports.json" >> "$GITHUB_STEP_SUMMARY"
