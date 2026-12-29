@@ -41,15 +41,6 @@ public class MainActivity extends Activity {
     private int choosingSlot = -1;
     private static final int PICK_VIDEO = 40;
     private boolean weatherLoading = false;
-    private boolean sportsLoading = false;
-    private static final String SPORTS_FEED_URL =
-        "https://raw.githubusercontent.com/mamirplay/mamir-tv-launcher/sports-data/mamir-sports.json";
-    private static final String WEATHER_FEED_URL =
-        "https://api.open-meteo.com/v1/forecast"
-        + "?latitude=36.26791&longitude=36.56747"
-        + "&current=temperature_2m,weather_code"
-        + "&daily=temperature_2m_max,temperature_2m_min"
-        + "&timezone=Europe%2FIstanbul&forecast_days=1";
 
     @Override
     public void onCreate(Bundle b) {
@@ -97,7 +88,7 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView v, String url) {
                 refreshSlots();
                 refreshShortcuts();
-                updateWeather();
+                // Yeni HTML, hava ve spor verisini kendi zamanlayıcılarıyla ister.
             }
         });
 
@@ -355,14 +346,8 @@ public class MainActivity extends Activity {
 
             } catch (Exception ignored) {}
 
-            sendToWeb(
-                "receiveApps",
-                result.toString()
-            );
-            sendToWeb(
-                "MamirInstalledApps",
-                result.toString()
-            );
+            sendToWeb("receiveApps", result.toString());
+            sendToWeb("MamirInstalledApps", result.toString());
 
         }).start();
     }
@@ -781,75 +766,6 @@ public class MainActivity extends Activity {
         }
     }
 
-    // Fetch only the two known HTTPS sources, never arbitrary WebView URLs.
-    private JSONObject getJsonFeed(String address) throws Exception {
-        if (!SPORTS_FEED_URL.equals(address)
-                && !WEATHER_FEED_URL.equals(address)) {
-            throw new IllegalArgumentException("Invalid feed");
-        }
-
-        HttpURLConnection connection = null;
-        try {
-            connection = (HttpURLConnection) new URL(address).openConnection();
-            connection.setConnectTimeout(12000);
-            connection.setReadTimeout(12000);
-            connection.setInstanceFollowRedirects(false);
-            connection.setUseCaches(false);
-            connection.setRequestProperty("Accept", "application/json");
-
-            if (connection.getResponseCode() != 200) {
-                throw new java.io.IOException("HTTP " + connection.getResponseCode());
-            }
-
-            StringBuilder result = new StringBuilder();
-            try (BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(connection.getInputStream(), "UTF-8"))) {
-                char[] buffer = new char[4096];
-                int count;
-                while ((count = reader.read(buffer)) != -1) {
-                    if (result.length() + count > 512 * 1024) {
-                        throw new java.io.IOException("Feed too large");
-                    }
-                    result.append(buffer, 0, count);
-                }
-            }
-            return new JSONObject(result.toString());
-        } finally {
-            if (connection != null) connection.disconnect();
-        }
-    }
-
-    private void updateSports(String address) {
-        if (!SPORTS_FEED_URL.equals(address)) {
-            sendToWeb("MamirSportsError", "null");
-            return;
-        }
-        if (sportsLoading) return;
-        sportsLoading = true;
-
-        new Thread(() -> {
-            try {
-                JSONObject result = getJsonFeed(SPORTS_FEED_URL);
-                // The HTML validates the schema, timestamps and non-example data.
-                sendToWeb("MamirSportsReceive", JSONObject.quote(result.toString()));
-            } catch (Exception e) {
-                sendToWeb("MamirSportsError", "null");
-            } finally {
-                runOnUiThread(() -> sportsLoading = false);
-            }
-        }).start();
-    }
-
-    private void openHomeSettings() {
-        try {
-            startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));
-        } catch (Exception e) {
-            say("Cihaz ayarlarından varsayılan ana ekran uygulamasını seçin.");
-            startSafe(new Intent(Settings.ACTION_SETTINGS),
-                "Cihaz ayarları açılamadı.");
-        }
-    }
-
     private void updateWeather() {
 
         if (weatherLoading) return;
@@ -858,10 +774,54 @@ public class MainActivity extends Activity {
 
         new Thread(() -> {
 
+            HttpURLConnection connection = null;
+
             try {
 
-                JSONObject response = getJsonFeed(WEATHER_FEED_URL);
-                JSONObject current = response.getJSONObject("current");
+                URL url = new URL(
+                    "https://api.open-meteo.com/v1/forecast"
+                    + "?latitude=36.27"
+                    + "&longitude=36.57"
+                    + "&current=temperature_2m,weather_code"
+                    + "&timezone=Europe%2FIstanbul"
+                );
+
+                connection =
+                    (HttpURLConnection)
+                        url.openConnection();
+
+                connection.setConnectTimeout(15000);
+                connection.setReadTimeout(15000);
+
+                if (connection.getResponseCode() != 200) {
+                    throw new Exception();
+                }
+
+                StringBuilder result =
+                    new StringBuilder();
+
+                try (
+                    BufferedReader reader =
+                        new BufferedReader(
+                            new InputStreamReader(
+                                connection.getInputStream(),
+                                "UTF-8"
+                            )
+                        )
+                ) {
+
+                    String line;
+
+                    while (
+                        (line = reader.readLine()) != null
+                    ) {
+                        result.append(line);
+                    }
+                }
+
+                JSONObject current =
+                    new JSONObject(result.toString())
+                        .getJSONObject("current");
 
                 int temp = (int) Math.round(
                     current.getDouble("temperature_2m")
@@ -907,7 +867,6 @@ public class MainActivity extends Activity {
                     .apply();
 
                 showWeather(value, description);
-                sendToWeb("MamirWeatherReceive", JSONObject.quote(response.toString()));
 
             } catch (Exception e) {
 
@@ -917,9 +876,12 @@ public class MainActivity extends Activity {
                     ),
                     "Güncel veri alınamadı"
                 );
-                // The new screen retains its last successful value if offline.
 
             } finally {
+
+                if (connection != null) {
+                    connection.disconnect();
+                }
 
                 runOnUiThread(() ->
                     weatherLoading = false
@@ -951,9 +913,81 @@ public class MainActivity extends Activity {
         });
     }
 
+    private static final String SPORTS_URL =
+        "https://raw.githubusercontent.com/mamirplay/mamir-tv-launcher/sports-data/mamir-sports.json";
+    private static final String WEATHER_URL =
+        "https://api.open-meteo.com/v1/forecast?latitude=36.26791&longitude=36.56747"
+        + "&current=temperature_2m,weather_code"
+        + "&daily=temperature_2m_max,temperature_2m_min"
+        + "&timezone=Europe%2FIstanbul&forecast_days=1";
+
+    private String fetchJson(String endpoint) throws Exception {
+        HttpURLConnection conn = null;
+        try {
+            conn = (HttpURLConnection) new URL(endpoint).openConnection();
+            conn.setConnectTimeout(15000);
+            conn.setReadTimeout(15000);
+            conn.setUseCaches(false);
+            conn.setInstanceFollowRedirects(false);
+            conn.setRequestProperty("Accept", "application/json");
+            if (conn.getResponseCode() != 200) {
+                throw new Exception("HTTP " + conn.getResponseCode());
+            }
+            StringBuilder body = new StringBuilder();
+            try (BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(conn.getInputStream(), "UTF-8"))) {
+                char[] buf = new char[4096];
+                int n;
+                while ((n = reader.read(buf)) != -1) {
+                    body.append(buf, 0, n);
+                    if (body.length() > 2000000) throw new Exception("Veri çok büyük");
+                }
+            }
+            String raw = body.toString();
+            new JSONObject(raw);
+            return raw;
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    private void fetchSports(String requestedUrl) {
+        if (!SPORTS_URL.equals(requestedUrl)) {
+            sendToWeb("MamirSportsError", "null");
+            return;
+        }
+        new Thread(() -> {
+            try {
+                String raw = fetchJson(SPORTS_URL);
+                sendToWeb("MamirSportsReceive", JSONObject.quote(raw));
+            } catch (Exception e) {
+                sendToWeb("MamirSportsError", "null");
+            }
+        }).start();
+    }
+
+    private void fetchWeather() {
+        new Thread(() -> {
+            try {
+                String raw = fetchJson(WEATHER_URL);
+                sendToWeb("MamirWeatherReceive", JSONObject.quote(raw));
+            } catch (Exception ignored) {
+                // HTML'nin son başarılı hava durumu önbelleği korunur.
+            }
+        }).start();
+    }
+
+    private void chooseHomeLauncher() {
+        try {
+            startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));
+        } catch (Exception e) {
+            startSafe(new Intent(Settings.ACTION_SETTINGS),
+                "Ana ekran ayarları açılamadı.");
+        }
+    }
+
     public class Bridge {
 
-        // New index.html bridge methods. Existing methods remain compatible.
         @JavascriptInterface
         public void listInstalledApps() {
             listApps();
@@ -962,27 +996,25 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void launchInstalledApp(String pkg) {
             runOnUiThread(() -> {
-                if (pkg == null || pkg.trim().isEmpty()
-                        || pkg.equals(getPackageName())
-                        || !openPackages(pkg)) {
+                if (pkg == null || pkg.equals(getPackageName()) || !openPackages(pkg)) {
                     say("Uygulama açılamadı.");
                 }
             });
         }
 
         @JavascriptInterface
-        public void setHomeLauncher() {
-            runOnUiThread(() -> openHomeSettings());
-        }
-
-        @JavascriptInterface
         public void sportsFeed(String url) {
-            runOnUiThread(() -> updateSports(url));
+            fetchSports(url);
         }
 
         @JavascriptInterface
         public void weatherFeed() {
-            runOnUiThread(() -> updateWeather());
+            fetchWeather();
+        }
+
+        @JavascriptInterface
+        public void setHomeLauncher() {
+            runOnUiThread(() -> chooseHomeLauncher());
         }
 
         @JavascriptInterface
@@ -1067,7 +1099,6 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void replaceVideo(int i) {
-
             if (i >= 0 && i < 4) {
                 runOnUiThread(() -> chooseVideo(i));
             }
@@ -1078,3 +1109,4 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> updateWeather());
         }
     }
+}
