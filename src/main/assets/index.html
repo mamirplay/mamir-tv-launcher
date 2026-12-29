@@ -30,39 +30,265 @@ button:focus,input:focus,textarea:focus,select:focus{outline:4px solid #ffba13;o
 #temperature{font-size:36px;font-weight:800}
 #city{font-size:23px;font-weight:800}
 #weatherDetail{font-size:15px}
-#clock{width:187px;padding:8px}
-#face{position:relative;width:156px;height:156px;margin:auto;border:2px solid #e4a72d;border-radius:50%;background:#ffe8ba}
-.num{position:absolute;transform:translate(-50%,-50%);color:#392511;font-size:12px;font-weight:bold}
-.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:5px;width:4px}
-#hour{height:44px;background:#181614}
-#minute{height:60px;background:#ad501f}
-#second{height:65px;width:2px;background:#a60e2e}
-#pivot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:#d1a13e}
-#digital{font-size:32px;font-weight:800;margin-top:5px}
-#sports{position:absolute;left:950px;top:259px;width:565px;height:537px;background:linear-gradient(140deg,#39070f,#17070a);border:2px solid #eec246;border-radius:20px;color:#fff9e9;padding:10px;display:flex;flex-direction:column;gap:8px}
-#tabs{display:flex;gap:8px;height:41px;flex-shrink:0}
-#tabs button{flex:1;background:#360914;color:#daa039;border:1.5px solid #a75434;border-radius:12px;font-size:21px}
-#tabs .active{background:linear-gradient(#ffe87b,#f5ae17);color:#630c10;border-color:#f2bb28}
-#sportsBody{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px}
-.panel{border:1.5px solid #b46c27;border-radius:12px;padding:7px;flex:1;min-height:0;overflow:hidden}
-.panel h2{font-size:22px;color:#ffda36;margin:0 0 5px;line-height:26px}
-.panel h2 small{float:right;color:#f4d7a0;font-size:13px;font-weight:normal}
-table{width:100%;table-layout:fixed;border-spacing:0 3px;color:#fff8ea;font-size:15px}
-th{font-size:15px;color:#ffdd72;height:18px}
-td{background:#ffffff0b;text-align:center;padding:4px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-td:first-child{border-radius:7px 0 0 7px;font-weight:bold}
-td:nth-child(2){text-align:left;padding-left:4px}
-td:last-child{border-radius:0 7px 7px 0;font-weight:bold}
-.gs td{background:#97600c;font-weight:bold;color:#ffe779}
-.matchHead{font-size:19px;font-weight:800;color:#ffdb35;margin:0}
-.match{display:grid;grid-template-columns:96px 1fr 48px 1fr;align-items:center;gap:5px;background:#ffffff0e;padding:6px;border-radius:6px;font-size:15px}
-.score{background:#22633e;border-radius:5px;text-align:center;padding:3px}
-.next{padding:10px;border:1.5px solid #f5bd2f;border-radius:12px;background:#410c12;color:#ffda36}
-.next strong{display:block;font-size:25px;margin:6px 0}
-.next small{color:#ffebc2;font-size:15px}
-#countdown{color:#ffc3b0;font-size:17px;margin-top:5px}
-.future{background:#ffffff0d;padding:5px 8px;border-radius:7px;font-size:15px;display:flex;gap:8px;align-items:center}
-.future span{min-width:92px;color:#ffdc83}.future small{color:#e8cca7}
+
+/* YENİ 24 SAATLİK KADRAN */
+
+#clock{
+width:187px;
+padding:2px;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:center
+}
+
+#face{
+display:block;
+width:181px;
+height:181px;
+flex:none
+}
+
+/* MAÇ MERKEZİ VE PUAN DURUMU */
+
+#sports{
+position:absolute;
+left:950px;
+top:259px;
+width:565px;
+height:537px;
+background:rgba(255,255,255,.76);
+border:2px solid #eec246;
+border-radius:20px;
+color:#111;
+padding:10px;
+display:flex;
+flex-direction:column;
+gap:8px
+}
+
+#tabs{
+display:flex;
+gap:8px;
+height:41px;
+flex-shrink:0
+}
+
+#tabs button{
+flex:1;
+background:rgba(255,255,255,.55);
+color:#651321;
+border:1.5px solid #b48628;
+border-radius:12px;
+font-size:21px
+}
+
+#tabs .active{
+background:linear-gradient(#ffe87b,#f5ae17);
+color:#630c10;
+border-color:#f2bb28
+}
+
+#sportsBody{
+flex:1;
+min-height:0;
+display:flex;
+flex-direction:column;
+gap:9px
+}
+
+#sportsBody.matchMode{
+display:grid;
+grid-template-rows:22px repeat(3,42px) 115px 22px repeat(3,42px);
+gap:5px;
+align-content:space-between
+}
+
+.panel{
+border:1.5px solid #b48628;
+border-radius:12px;
+padding:7px;
+flex:1;
+min-height:0;
+overflow:hidden;
+background:rgba(255,255,255,.28)
+}
+
+.panel h2{
+font-size:22px;
+color:#861528;
+margin:0 0 5px;
+line-height:26px
+}
+
+table{
+width:100%;
+table-layout:fixed;
+border-spacing:0 3px;
+color:#111;
+font-size:15px
+}
+
+th{
+font-size:15px;
+color:#861528;
+height:18px
+}
+
+td{
+background:rgba(255,255,255,.45);
+text-align:center;
+padding:4px 1px;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis
+}
+
+td:first-child{
+border-radius:7px 0 0 7px;
+font-weight:bold
+}
+
+td:nth-child(2){
+text-align:left;
+padding-left:4px
+}
+
+td:last-child{
+border-radius:0 7px 7px 0;
+font-weight:bold
+}
+
+.gs td{
+background:#FFD344;
+font-weight:bold;
+color:#651321
+}
+
+.matchHead{
+font-size:19px;
+font-weight:800;
+color:#861528;
+margin:0;
+line-height:22px;
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+
+.matchHead small{
+font-size:12px;
+color:#555;
+font-weight:normal
+}
+
+.match{
+display:grid;
+grid-template-columns:74px minmax(0,1fr) 57px minmax(0,1fr);
+align-items:center;
+gap:6px;
+background:rgba(255,255,255,.45);
+padding:4px 7px;
+border-radius:7px;
+font-size:16px;
+min-height:0
+}
+
+.match b,.future b{
+line-height:17px;
+overflow-wrap:anywhere
+}
+
+.score{
+background:#686868;
+color:#fff;
+border-radius:5px;
+text-align:center;
+padding:5px 2px;
+white-space:nowrap
+}
+
+.score.win{background:#237343}
+.score.loss{background:#ae2525}
+
+.next{
+padding:8px 10px;
+border:1.5px solid #b48628;
+border-radius:12px;
+background:rgba(255,255,255,.48);
+color:#861528;
+min-height:0
+}
+
+.next strong{
+display:block;
+font-size:23px;
+line-height:27px;
+margin:4px 0;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis
+}
+
+.next small{
+color:#333;
+font-size:14px
+}
+
+.nextInfo{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px
+}
+
+.broadcast{
+color:#861528;
+font-size:16px;
+font-weight:bold;
+text-align:right
+}
+
+#countdown{
+color:#333;
+font-size:16px;
+line-height:19px;
+margin-top:4px
+}
+
+.future{
+background:rgba(255,255,255,.45);
+padding:4px 7px;
+border-radius:7px;
+font-size:15px;
+display:grid;
+grid-template-columns:110px minmax(0,1fr) 105px;
+gap:6px;
+align-items:center;
+min-height:0
+}
+
+.future span{
+color:#861528;
+font-size:14px;
+font-weight:bold
+}
+
+.future small{
+color:#333;
+font-size:13px;
+text-align:right;
+line-height:14px
+}
+
+.sportsMessage{
+padding:12px;
+color:#555;
+font-size:15px
+}
+
+/* MEVCUT AYARLAR */
+
 #settings{display:none;position:absolute;inset:0;background:#18060ac9;z-index:10;align-items:center;justify-content:center}
 #settings.open{display:flex}
 #settingsBox{width:850px;max-height:790px;overflow:auto;background:#380a15;border:2px solid #f4c044;border-radius:22px;padding:24px;color:#fff2d6}
@@ -92,853 +318,1515 @@ td:last-child{border-radius:0 7px 7px 0;font-weight:bold}
 </style>
 </head>
 <body>
+
 <main id="stage">
+
 <div id="nav"></div>
 <div id="apps"></div>
+
 <div id="widgets">
-<div id="calendar" class="widget"><div id="month"></div><div id="days"></div></div>
-<div id="weather" class="widget"><div id="temperature">☀ —°</div><div id="city">Reyhanlı</div><div id="weatherDetail">—° / —°</div></div>
-<div id="clock" class="widget"><div id="face"><div class="hand" id="hour"></div><div class="hand" id="minute"></div><div class="hand" id="second"></div><div id="pivot"></div></div><div id="digital">00:00</div></div>
+
+<div id="calendar" class="widget">
+<div id="month"></div>
+<div id="days"></div>
 </div>
+
+<div id="weather" class="widget">
+<div id="temperature">☀ —°</div>
+<div id="city">Reyhanlı</div>
+<div id="weatherDetail">—° / —°</div>
+</div>
+
+<div id="clock" class="widget">
+<svg id="face" viewBox="0 0 320 320" aria-label="Türkiye saati"></svg>
+</div>
+
+</div>
+
 <section id="sports">
-<div id="tabs"><button id="matchTab">MAÇ MERKEZİ</button><button id="leagueTab">PUAN DURUMU</button></div>
+<div id="tabs">
+<button id="matchTab">MAÇ MERKEZİ</button>
+<button id="leagueTab">PUAN DURUMU</button>
+</div>
 <div id="sportsBody"></div>
 </section>
+
 <div id="settings">
 <div id="settingsBox">
-<div class="settingsHead"><h2>MAMİR TV Ayarları</h2><button id="closeSettings">Kapat ×</button></div>
+
+<div class="settingsHead">
+<h2>MAMİR TV Ayarları</h2>
+<button id="closeSettings">Kapat ×</button>
+</div>
+
 <div class="settingsActions">
 <button id="shortcutSettings">Uygulama kısayollarını düzenle</button>
 <button id="homeSettings">Ana ekran olarak ayarla</button>
 <button id="deviceSettings">Cihaz ayarları</button>
 </div>
+
 <p>Arka plan seç:</p>
 <div id="themeList"></div>
+
 <div class="settingsVersion">29.12.2026 · Yeni kısayol düzeni</div>
+
 </div>
 </div>
+
 <div id="toast"></div>
+
 </main>
+
 <script>
 'use strict';
+
 const $=id=>document.getElementById(id);
 const stage=$('stage');
-function get(k,d=''){try{return localStorage.getItem(k)||d}catch(e){return d}}
-function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function fit(){stage.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1536,innerHeight/864)+')'}
-window.addEventListener('resize',fit);fit();
-function tell(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',2800)}
-function native(method,...args){try{if(window.Mamir&&typeof window.Mamir[method]==='function'){window.Mamir[method](...args);return true}}catch(e){tell('İşlem açılamadı.');return true}return false}
-function button(parent,label,fn,cls=''){let b=document.createElement('button');b.className=cls;b.textContent=label;b.onclick=fn;parent.appendChild(b);return b}
+
+function get(k,d=''){
+try{return localStorage.getItem(k)||d}
+catch(e){return d}
+}
+
+function put(k,v){
+try{localStorage.setItem(k,v)}
+catch(e){}
+}
+
+function fit(){
+stage.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1536,innerHeight/864)+')'
+}
+
+window.addEventListener('resize',fit);
+fit();
+
+function tell(s){
+$('toast').textContent=s;
+$('toast').style.display='block';
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>$('toast').style.display='none',2800)
+}
+
+function native(method,...args){
+try{
+if(window.Mamir&&typeof window.Mamir[method]==='function'){
+window.Mamir[method](...args);
+return true
+}
+}catch(e){
+tell('İşlem açılamadı.');
+return true
+}
+return false
+}
+
+function button(parent,label,fn,cls=''){
+let b=document.createElement('button');
+b.className=cls;
+b.textContent=label;
+b.onclick=fn;
+parent.appendChild(b);
+return b
+}
+
 const inputs=['Uydu','HDMI 1','HDMI 2','HDMI 3','HDMI 4','Ayarlar'];
+
 inputs.forEach((n,i)=>{
- const b=button($('nav'),n,()=>{if(i===5)openSettings();else if(!native('input',i))tell('TV girişleri Android uygulamasından açılır.')});
- if(i===5)b.id='settingsShortcut';
+const b=button($('nav'),n,()=>{
+if(i===5)openSettings();
+else if(!native('input',i))tell('TV girişleri Android uygulamasından açılır.')
 });
+if(i===5)b.id='settingsShortcut';
+});
+
 const themes=[
-  "file_00000000501891f4a997e1d2b2457013.png",
-  "file_00000000817c9210a12b752245957823.png",
-  "file_00000000b7dc91f4b4538c399fa76cb0.png",
-  "file_0000000029ec924394bef09de6c904cb.png",
-  "file_00000000115092108be93b717b54aa21.png",
-  "file_000000009eb89210bc7339e8b69e52c8.png",
-  "file_00000000958c91f4bce2b19ce147a7e4.png"
+"file_00000000501891f4a997e1d2b2457013.png",
+"file_00000000817c9210a12b752245957823.png",
+"file_00000000b7dc91f4b4538c399fa76cb0.png",
+"file_0000000029ec924394bef09de6c904cb.png",
+"file_00000000115092108be93b717b54aa21.png",
+"file_000000009eb89210bc7339e8b69e52c8.png",
+"file_00000000958c91f4bce2b19ce147a7e4.png"
 ];
+
 let selectedTheme=themes.includes(get('tv-theme'))?get('tv-theme'):themes[0];
 let themeRequest=0;
+
 const themeButtons=themes.map((name,i)=>button($('themeList'),'Tema '+(i+1),()=>applyTheme(name),'themeChoice'));
-function updateThemeButtons(){themeButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(themes[i]===selectedTheme)))}
+
+function updateThemeButtons(){
+themeButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(themes[i]===selectedTheme)))
+}
+
 function applyTheme(name){
+
 if(!themes.includes(name))return;
+
 let request=++themeRequest,img=new Image();
-img.onload=()=>{if(request!==themeRequest)return;stage.style.backgroundImage='url("'+name+'")';selectedTheme=name;put('tv-theme',name);updateThemeButtons()};
-img.onerror=()=>{if(request===themeRequest)tell('Tema dosyası assets klasöründe bulunamadı.')};
+
+img.onload=()=>{
+if(request!==themeRequest)return;
+stage.style.backgroundImage='url("'+name+'")';
+selectedTheme=name;
+put('tv-theme',name);
+updateThemeButtons()
+};
+
+img.onerror=()=>{
+if(request===themeRequest)tell('Tema dosyası assets klasöründe bulunamadı.')
+};
+
 img.src=name;
 }
-updateThemeButtons();applyTheme(selectedTheme);
+
+updateThemeButtons();
+applyTheme(selectedTheme);
+
 const fmt=(d,o)=>new Intl.DateTimeFormat('tr-TR',Object.assign({timeZone:'Europe/Istanbul'},o)).format(d);
+
 function parts(d){
+
 let p={};
-new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=Number(x.value));
+
+new Intl.DateTimeFormat('en-GB',{
+timeZone:'Europe/Istanbul',
+year:'numeric',
+month:'numeric',
+day:'numeric',
+hour:'numeric',
+minute:'numeric',
+second:'numeric',
+hourCycle:'h23'
+}).formatToParts(d).forEach(x=>p[x.type]=Number(x.value));
+
 return p
 }
+
 let lastDay='';
+
 function calendar(d,p){
-let key=p.year+'/'+p.month+'/'+p.day;if(lastDay===key)return;lastDay=key;
+
+let key=p.year+'/'+p.month+'/'+p.day;
+if(lastDay===key)return;
+lastDay=key;
+
 $('month').textContent=fmt(d,{month:'long',year:'numeric'}).toLocaleUpperCase('tr-TR');
-let g=$('days');g.textContent='';
-function cell(t,c=''){let s=document.createElement('span');s.textContent=t;s.className=c;g.appendChild(s)}
+
+let g=$('days');
+g.textContent='';
+
+function cell(t,c=''){
+let s=document.createElement('span');
+s.textContent=t;
+s.className=c;
+g.appendChild(s)
+}
+
 ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].forEach(x=>cell(x,'head'));
+
 let offset=(new Date(Date.UTC(p.year,p.month-1,1)).getUTCDay()+6)%7;
+
 for(let i=0;i<offset;i++)cell('');
+
 let max=new Date(Date.UTC(p.year,p.month,0)).getUTCDate();
+
 for(let i=1;i<=max;i++)cell(i,i===p.day?'today':'');
+
 }
-for(let i=1;i<=24;i++){
-let n=document.createElement('span'),a=i*Math.PI/12;n.className='num';n.textContent=i;
-n.style.left=(76+65*Math.sin(a))+'px';n.style.top=(76-65*Math.cos(a))+'px';$('face').appendChild(n);
+
+/* YENİ SAAT */
+
+const pad=n=>String(n).padStart(2,'0');
+
+function drawClock(p){
+
+const pt=(i,n,r)=>[
+160+r*Math.sin(i*2*Math.PI/n),
+160-r*Math.cos(i*2*Math.PI/n)
+];
+
+const circle=(x,y,r,fill,stroke='none',w=0)=>
+'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+
+const label=(x,y,t,size,fill,family='Arial')=>
+'<text x="'+x+'" y="'+y+'" font-family="'+family+'" font-size="'+size+'" fill="'+fill+'" font-weight="bold" text-anchor="middle" dy=".35em">'+t+'</text>';
+
+let v=
+circle(160,160,153,'white','#D4AF37',3)+
+circle(160,160,109,'white','#ccc',1);
+
+/* DIŞ HALKA: 24 SAAT */
+
+for(let i=0;i<24;i++){
+
+let [x,y]=pt(i,24,133);
+
+if(i===p.hour){
+v+=circle(x,y,15,'#C8102E');
 }
-function rotate(id,x){$(id).style.transform='translateX(-50%) rotate('+x+'deg)'}
-const pad=n=>('0'+n).slice(-2);
+
+v+=label(
+x,y,
+i===0?'24':pad(i),
+17,
+i===p.hour?'#FFD600':'black'
+);
+
+}
+
+/* HAREKETLİ KIRMIZI SANİYE ÇİZGİSİ */
+
+for(let i=0;i<60;i++){
+
+let [x,y]=pt(i,60,104);
+let [a,b]=pt(i,60,i%5===0||i===p.second?93:99);
+
+v+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+(i===p.second?'#FF2525':'black')+'" stroke-width="'+(i===p.second?5:i%5===0?2:1)+'" stroke-linecap="round"/>';
+
+}
+
+/* İÇ HALKA: DAKİKALAR */
+
+for(let i=0;i<60;i+=5){
+
+let dif=Math.min(
+Math.abs(i-p.minute),
+60-Math.abs(i-p.minute)
+);
+
+if(dif>2){
+
+let [x,y]=pt(i,60,77);
+
+v+=label(x,y,pad(i),13,'black');
+
+}
+
+}
+
+/* SEÇİLİ DAKİKA */
+
+let [x,y]=pt(p.minute,60,77);
+
+v+=circle(x,y,12,'#C8102E')+
+label(x,y,pad(p.minute),14,'#FFD600');
+
+/* ORTADAKİ DİJİTAL SAAT */
+
+v+=label(
+160,
+160,
+[p.hour,p.minute,p.second].map(pad).join(':'),
+24,
+'black',
+'monospace'
+);
+
+$('face').innerHTML=v;
+
+}
+
 function tick(){
-let d=new Date(),p=parts(d);calendar(d,p);
-$('digital').textContent=pad(p.hour)+':'+pad(p.minute);
-rotate('hour',(p.hour+p.minute/60)*15);rotate('minute',(p.minute+p.second/60)*6);rotate('second',p.second*6);
-let c=$('countdown');if(c){let t=new Date(data.next.date)-d;c.textContent=!Number.isFinite(t)?'Tarih belirsiz':t<=0?'Maç zamanı geldi / geçti':Math.floor(t/86400000)+' gün '+Math.floor(t/3600000)%24+' saat '+Math.floor(t/60000)%60+' dk kaldı'}
+
+let d=new Date(),p=parts(d);
+
+calendar(d,p);
+drawClock(p);
+
+let c=$('countdown');
+
+if(c){
+
+let t=Date.parse(matches.next.date)-d;
+
+c.textContent=
+!Number.isFinite(t)
+?'Maç saati henüz açıklanmadı'
+:t<=0
+?'Maç sonucu bekleniyor'
+:Math.floor(t/86400000)+' gün '+
+Math.floor(t/3600000)%24+' saat '+
+Math.floor(t/60000)%60+' dk kaldı';
+
 }
-function valid(a){
-return a&&['league','champions','recent','future'].every(k=>Array.isArray(a[k]))&&
-a.league.every(r=>Array.isArray(r)&&r.length===10)&&a.champions.every(r=>Array.isArray(r)&&r.length===10)&&
-a.recent.every(r=>Array.isArray(r)&&r.length===4)&&a.future.every(r=>Array.isArray(r)&&r.length===3)&&
-a.next&&['competition','home','away','date','broadcast'].every(k=>typeof a.next[k]==='string')
+
 }
-let data=null;
+
+/* DOĞRULANMIŞ MAÇ BİLGİLERİ */
+/* 29.12.2026 - TFF, GALATASARAY VE UEFA */
+
+const verified={
+
+recent:[
+
+['2026-12-23','Galatasaray','7–0','Muşspor'],
+
+['2026-12-19','Galatasaray','1–1','Alanyaspor'],
+
+['2026-12-12','Eyüpspor','0–4','Galatasaray']
+
+],
+
+next:{
+
+competition:'Süper Kupa',
+
+home:'Galatasaray',
+
+away:'Konyaspor',
+
+date:'2027-01-04T20:30:00+03:00',
+
+broadcast:'ATV (bekleniyor)'
+
+},
+
+future:[
+
+['2027-01-12T20:30:00+03:00','Gaziantep FK – Galatasaray','Türkiye Kupası'],
+
+['2027-01-15T20:00:00+03:00','Gaziantep FK – Galatasaray','Süper Lig'],
+
+['2027-01-19T20:45:00+03:00','Galatasaray – Feyenoord','Şampiyonlar Ligi']
+
+]
+
+};
+
+let matches=verified;
+let standings=null;
 let mode=get('sports-tab','league')==='match'?'match':'league';
-function E(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function table(title,rows){
-return '<div class="panel"><h2>'+E(title)+'</h2><table><colgroup><col style="width:29px"><col style="width:142px"><col span="8"></colgroup><thead><tr>'+
-['#','Takım','O','G','B','M','AG','YG','AV','P'].map(x=>'<th>'+x+'</th>').join('')+
-'</tr></thead><tbody>'+rows.slice(0,5).map(r=>'<tr class="'+(/galatasaray/i.test(r[1])?'gs':'')+'">'+r.map(x=>'<td>'+E(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
-}
-function render(){
-$('matchTab').classList.toggle('active',mode==='match');$('leagueTab').classList.toggle('active',mode==='league');
-if(!data){$('sportsBody').textContent='Maç bilgileri alınıyor…';return}
-if(mode==='league'){
-$('sportsBody').innerHTML=table('SÜPER LİG · İLK 5',data.league)+table('ŞAMPİYONLAR LİGİ',data.champions);
-}else{
-let n=data.next;let date=Number.isFinite(Date.parse(n.date))?fmt(new Date(n.date),{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):(n.dateLabel||'Tarih belirsiz');
-$('sportsBody').innerHTML='<h3 class="matchHead">SON 3 MAÇ</h3>'+
-data.recent.slice(0,3).map(r=>'<div class="match"><span>'+E(r[0])+'</span><b>'+E(r[1])+'</b><b class="score">'+E(r[2])+'</b><b>'+E(r[3])+'</b></div>').join('')+
-'<div class="next"><small>SIRADAKİ MAÇ · '+E(n.competition)+'</small><strong>'+E(n.home)+' – '+E(n.away)+'</strong><small>'+E(date)+(n.broadcast&&n.broadcast!=='—'?' · Yayın: '+E(n.broadcast):'')+'</small><div id="countdown"></div></div><h3 class="matchHead">SONRAKİ 3 MAÇ</h3>'+
-data.future.slice(0,3).map(r=>'<div class="future"><span>'+E(r[0])+'</span><b>'+E(r[1])+'</b><small>'+E(r[2])+'</small></div>').join('');
-}
-tick()
-}
-$('matchTab').onclick=()=>{mode='match';put('sports-tab',mode);render()};
-$('leagueTab').onclick=()=>{mode='league';put('sports-tab',mode);render()};
-function openSettings(){
-updateThemeButtons();
-$('settings').classList.add('open');$('shortcutSettings').focus();
-}
-function closeSettings(){$('settings').classList.remove('open');$('nav').lastElementChild.focus()}
-window.closeSettingsIfOpen=()=>{if($('settings').classList.contains('open')){closeSettings();return true}return false};
-$('closeSettings').onclick=closeSettings;
-$('shortcutSettings').onclick=()=>{closeSettings();if(window.openAppShortcuts)window.openAppShortcuts()};
-$('homeSettings').onclick=()=>{if(!native('setHomeLauncher'))tell('Bu işlem Android TV sürümünde çalışır.')};
-$('deviceSettings').onclick=()=>{if(!native('settings'))tell('Cihaz ayarları Android uygulamasından açılır.')};
-document.addEventListener('keydown',e=>{
-if(e.key==='Escape'&&window.closeSettingsIfOpen()){e.preventDefault();return}
-if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
-let cur=document.activeElement;if(['INPUT','TEXTAREA'].includes(cur.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key))return;
-let modal=$('settings').classList.contains('open');
-let list=Array.from((modal?$('settings'):stage).querySelectorAll('button,input,textarea')).filter(x=>x.getClientRects().length&&(modal||!x.closest('#settings')));
-if(!list.includes(cur)){if(list[0])list[0].focus();e.preventDefault();return}
-let a=cur.getBoundingClientRect(),cx=a.left+a.width/2,cy=a.top+a.height/2,best=null,min=Infinity;
-list.forEach(b=>{
-if(b===cur)return;let r=b.getBoundingClientRect(),dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy;
-let along=e.key==='ArrowRight'?dx:e.key==='ArrowLeft'?-dx:e.key==='ArrowDown'?dy:-dy;
-let cross=e.key==='ArrowRight'||e.key==='ArrowLeft'?Math.abs(dy):Math.abs(dx);
-if(along>4&&along+cross*3<min){min=along+cross*3;best=b}
-});
-if(best){e.preventDefault();best.focus()}
-});
-render();setInterval(tick,1000);
-requestAnimationFrame(()=>$('nav').firstElementChild.focus());
-(function(){
-  'use strict';
-  const host=document.getElementById('apps'), storage='mamir.apps.favorites.v2';
-  let items=[],installed=[],offset=0,picker=null,returnFocus=5,loading=false;
-  try{const v=JSON.parse(localStorage.getItem(storage)||'[]');if(Array.isArray(v))items=v.filter(a=>a&&typeof a.pkg==='string'&&typeof a.name==='string');}catch(e){}
-  const save=()=>{try{localStorage.setItem(storage,JSON.stringify(items))}catch(e){}};
-  const maxOffset=()=>Math.max(0,items.length-5);
-  function clamp(){offset=Math.max(0,Math.min(offset,maxOffset()))}
-  function appIcon(a){const i=document.createElement('img');i.alt='';i.className='installedIcon';if(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(a.icon||''))i.src=a.icon;return i}
-  let cells=[];
-  for(let i=0;i<6;i++){
-    const b=document.createElement('button');b.className='app mamirTile';b.dataset.appslot=i;
-    b.addEventListener('click',()=>{const a=i<5?items[offset+i]:null;if(a){if(!native('launchInstalledApp',a.pkg))tell('Bu işlem televizyonda çalışır.')}else openPicker(i)});
-    host.appendChild(b);cells.push(b);
-  }
-  function paint(){
-    clamp();
-    cells.forEach((b,i)=>{
-      b.textContent='';
-      const a=i<5?items[offset+i]:null;
-      if(a){b.append(appIcon(a));const s=document.createElement('span');s.textContent=a.name;b.append(s);b.setAttribute('aria-label',a.name)}
-      else{const s=document.createElement('b');s.textContent='+';b.append(s);b.setAttribute('aria-label','Uygulama ekle');}
-      b.classList.toggle('mamirPlus',!a);
-    });
-  }
-  function shift(dir){offset+=dir;clamp();paint()}
-  function closePicker(){
-    if(!picker)return false;picker.remove();picker=null;cells[returnFocus].focus();return true;
-  }
-  function populate(){
-    if(!picker)return;
-    const list=picker.querySelector('.mamirAppList');list.textContent='';
-    if(loading){list.textContent='Yüklü uygulamalar açılıyor…';return}
-    if(!installed.length){list.textContent='Açılabilir uygulama bulunamadı.';return}
-    installed.forEach(a=>{
-      const b=document.createElement('button');b.className='mamirPickRow';b.append(appIcon(a));
-      const n=document.createElement('span');n.textContent=a.name;b.append(n);
-      const action=document.createElement('strong');const index=items.findIndex(x=>x.pkg===a.pkg);
-      action.textContent=index<0?'Ekle':'Kaldır';b.append(action);
-      b.onclick=()=>{
-        const old=items.findIndex(x=>x.pkg===a.pkg);
-        if(old<0){items.push(a);offset=maxOffset()}
-        else items.splice(old,1);
-        save();paint();populate();
-        const all=Array.from(list.querySelectorAll('button'));const replacement=all.find(x=>x.dataset.pkg===a.pkg);if(replacement)replacement.focus();
-      };
-      b.dataset.pkg=a.pkg;list.append(b);
-    });
-  }
-  function openPicker(i){
-    if(picker)return;
-    returnFocus=i;loading=true;picker=document.createElement('div');picker.id='mamirAppPicker';picker.setAttribute('role','dialog');picker.setAttribute('aria-label','Uygulamalar');
-    const panel=document.createElement('div');panel.className='mamirAppPanel';
-    const head=document.createElement('div');head.className='mamirAppHead';const title=document.createElement('strong');title.textContent='Uygulamalar';head.append(title);
-    const close=document.createElement('button');close.textContent='Kapat';close.onclick=closePicker;head.append(close);panel.append(head);
-    const list=document.createElement('div');list.className='mamirAppList';panel.append(list);picker.append(panel);document.getElementById('stage').append(picker);
-    populate();close.focus();
-    if(!native('listInstalledApps')){loading=false;list.textContent='Yüklü uygulamalar yalnızca Android TV sürümünde gösterilir.'}
-  }
-  window.openAppShortcuts=()=>openPicker(5);
-  window.MamirInstalledApps=function(raw){
-    try{
-      const all=typeof raw==='string'?JSON.parse(raw):raw;
-      if(!Array.isArray(all))throw Error();
-      installed=all.filter(a=>a&&typeof a.pkg==='string'&&typeof a.name==='string');
-      const byPackage=new Map(installed.map(a=>[a.pkg,a]));items=items.map(a=>byPackage.get(a.pkg)||a);save();paint();
-    }catch(e){installed=[]}
-    loading=false;populate();
-  };
-  const oldBack=window.closeSettingsIfOpen;
-  window.closeSettingsIfOpen=()=>closePicker()||(typeof oldBack==='function'&&oldBack());
-  document.addEventListener('keydown',e=>{
-    let c=document.activeElement;
-    if(picker){
-      if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();e.stopImmediatePropagation();closePicker();return}
-      if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;
-      e.preventDefault();e.stopImmediatePropagation();
-      const bs=Array.from(picker.querySelectorAll('button')), current=bs.indexOf(c), dir=['ArrowDown','ArrowRight'].includes(e.key)?1:-1;
-      if(bs.length)bs[Math.min(bs.length-1,Math.max(0,current+dir))].focus();
-      return;
-    }
-    if(!cells.includes(c)||!['ArrowLeft','ArrowRight'].includes(e.key))return;
-    const i=cells.indexOf(c);e.preventDefault();e.stopImmediatePropagation();
-    if(e.key==='ArrowRight'){
-      if(i<5)cells[i+1].focus();
-      else shift(1);
-    }else{
-      if(i>0)cells[i-1].focus();
-      else shift(-1);
-    }
-  },true);
-  let touchX=null;
-  host.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
-  host.addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>30)shift(dx<0?1:-1)},{passive:true});
-  host.addEventListener('wheel',e=>{if(e.deltaX||e.shiftKey){e.preventDefault();shift((e.deltaX||e.deltaY)>0?1:-1)}},{passive:false});
-  paint();
-})();
-// MAMİR TV: mevcut index.html'nin son script'inden sonra yüklenir.
-// Yayın URL'si depo kesinleştirilince build sırasında atanmalıdır.
-(function () {
-  'use strict';
-  const cacheKey='mamir.sports.auto.v1';
-  const url='https://raw.githubusercontent.com/mamirplay/mamir-tv-launcher/sports-data/mamir-sports.json';
-  function loadCache(){
-    try { const x=JSON.parse(localStorage.getItem(cacheKey)); return x && valid(x) && !x.example ? x : null; }
-    catch(e){ return null; }
-  }
-  let saved=loadCache();
-  let busy=false, timer=null;
-  function setStatus(message){
-    // Kullanıcının onayladığı sade görünüm: altta teknik bilgiler yok.
-    const status=document.getElementById('dataStatus') || document.getElementById('modeLabel');
-    if(status) status.style.display='none';
-    if(!saved && message){
-      const body=document.getElementById('sportsBody') || document.getElementById('sportBody');
-      if(body){body.textContent=message;}
-    }
-  }
-  function looksValid(x){
-    return x && x.example===false && typeof x.updatedAt==='string' &&
-      Number.isFinite(Date.parse(x.updatedAt)) &&
-      valid(x) && x.recent.length>=3 && x.league.length>=5 && x.champions.length>=1;
-  }
-  function paint(x){
-    data=x;
-    saved=x;
-    try{localStorage.setItem(cacheKey,JSON.stringify(x));}catch(e){}
-    render();setStatus('');
-  }
-  function fail(){
-    busy=false;clearTimeout(timer);
-    if(!saved) setStatus('Maç bilgileri şu anda alınamıyor.');
-  }
-  window.MamirSportsReceive=function(raw){
-    busy=false;clearTimeout(timer);
-    try{
-      const x=typeof raw==='string'?JSON.parse(raw):raw;
-      if(!looksValid(x)) throw Error('Geçersiz veri');
-      if(saved && Date.parse(x.updatedAt)<Date.parse(saved.updatedAt))return;
-      paint(x);
-    }catch(e){fail();}
-  };
-  window.MamirSportsError=fail;
-  async function refresh(){
-    if(busy)return;
-    if(!/^https:\/\/(raw\.githubusercontent\.com)\/[^\s]+\/sports-data\/mamir-sports\.json$/.test(url)){fail();return;}
-    busy=true;
-    timer=setTimeout(fail,30000);
-    try{
-      if(window.Mamir && typeof window.Mamir.sportsFeed==='function'){
-        window.Mamir.sportsFeed(url);return;
-      }
-      const response=await fetch(url,{cache:'no-store'});
-      if(!response.ok)throw Error('HTTP');
-      window.MamirSportsReceive(await response.text());
-    }catch(e){fail();}
-  }
-  // Eski dosyanın deneme verisini yeni otomatik veri gibi göstermeyin.
-  const originalRender=render;
-  render=function(){
-    originalRender();
-    setStatus(saved?'':'Maç bilgileri şu anda alınamıyor.');
-  };
-  if(saved)paint(saved);else setStatus('Maç bilgileri alınıyor…');
-  refresh();
-  setInterval(refresh, 10*60*1000);
-  window.addEventListener('online', refresh);
-})();
 
-(function(){
-  const url='https://api.open-meteo.com/v1/forecast?latitude=36.26791&longitude=36.56747&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FIstanbul&forecast_days=1';
-  const key='mamir.weather.v1';
-  function display(a){
-    if(!a||!a.current||!Number.isFinite(a.current.temperature_2m))return false;
-    let t=a.current.temperature_2m, c=a.current.weather_code;
-    let symbol=c===0?'☀':c<=3?'☁':c>=71&&c<=77?'❄':c>=51?'☂':'☁';
-    $('temperature').textContent=symbol+' '+Math.round(t)+'°';
-    const min=a.daily?.temperature_2m_min?.[0], max=a.daily?.temperature_2m_max?.[0];
-    $('weatherDetail').textContent=Number.isFinite(min)&&Number.isFinite(max)?Math.round(min)+'° / '+Math.round(max)+'°':'';
-    return true;
-  }
-  try{display(JSON.parse(get(key,'null')))}catch(e){}
-  window.MamirWeatherReceive=raw=>{try{const a=typeof raw==='string'?JSON.parse(raw):raw;if(display(a))put(key,JSON.stringify(a))}catch(e){}};
-  async function update(){
-    if(window.Mamir&&typeof Mamir.weatherFeed==='function'){Mamir.weatherFeed();return}
-    try{const r=await fetch(url);if(r.ok)MamirWeatherReceive(await r.json())}catch(e){}
-  }
-  update();setInterval(update,1800000);
-})();
-</script>
- <style>
-/* MAMİR TV - SAAT VE MAÇ MERKEZİ */
+let sportsStatus='Maç bilgileri alınıyor…';
 
-/* 24 SAATLİK ANALOG SAAT */
-#clock {
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255,255,255,.76);
+const GS=s=>/galatasaray/i.test(String(s));
+
+function E(v){
+
+return String(v==null?'':v).replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]))
+
 }
 
-#face {
-    width: 166px;
-    height: 166px;
-    background: #ffffff;
-    border: 2px solid #890c31;
-    border-radius: 50%;
-    position: relative;
+/* MAÇ TARİHLERİNİ SIRALAMA */
+
+function matchDate(text,anchor=new Date()){
+
+const s=String(text||'').trim();
+
+if(/^\d{4}-\d{2}-\d{2}(?:T|$)/.test(s)){
+return Date.parse(s.length===10?s+'T00:00:00+03:00':s);
 }
 
-#face .num {
-    width: 17px;
-    height: 17px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: bold;
-    color: #171717;
-    border-radius: 50%;
+const months=[
+'oca','şub','mar','nis','may','haz',
+'tem','ağu','eyl','eki','kas','ara'
+];
+
+let m=s.toLocaleLowerCase('tr-TR').match(/^(\d{1,2})[.\/\s-]+(\d{1,2}|[a-zçğıöşü]+)(?:[.\/\s-]+(\d{4}))?/);
+
+if(!m)return NaN;
+
+const day=+m[1];
+
+const month=/^\d+$/.test(m[2])
+?+m[2]
+:months.indexOf(m[2].slice(0,3))+1;
+
+if(month<1||month>12||day<1||day>31)return NaN;
+
+let yy=m[3]?+m[3]:parts(anchor).year;
+
+let tm=s.slice(m[0].length).match(/(\d{1,2})[:.](\d{2})/);
+
+let h=tm?+tm[1]:0;
+let min=tm?+tm[2]:0;
+
+if(h>23||min>59)return NaN;
+
+let ti=Date.UTC(yy,month-1,day,h-3,min);
+
+if(!m[3]){
+
+if(ti-anchor>183*86400000)yy--;
+
+else if(anchor-ti>183*86400000)yy++;
+
+ti=Date.UTC(yy,month-1,day,h-3,min);
+
 }
 
-#face .num.selected {
-    background: #b50022;
-    color: #ffdf00;
+return ti;
+
 }
 
-#hour {
-    height: 43px;
-    width: 5px;
-    background: #890c31;
-    z-index: 2;
+function shortDate(v,withTime=false){
+
+if(/^\d{4}-\d{2}-\d{2}/.test(String(v))){
+
+const t=matchDate(v);
+
+if(Number.isFinite(t)){
+
+return fmt(
+new Date(t),
+withTime&&String(v).includes('T')
+?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}
+:{day:'numeric',month:'short'}
+);
+
 }
 
-#minute {
-    height: 57px;
-    width: 3px;
-    background: #222222;
-    z-index: 2;
 }
 
-#second {
-    height: 64px;
-    width: 1.5px;
-    background: #c40025;
-    z-index: 2;
+return String(v||'—');
+
 }
 
-#pivot {
-    z-index: 3;
-}
+/* GALİBİYET, BERABERLİK VE MAĞLUBİYET RENKLERİ */
 
-#digital {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%,-50%);
-    font-size: 23px;
-    font-weight: 900;
-    color: #890c31;
-    background: #ffffff;
-    border: 1px solid #890c31;
-    border-radius: 7px;
-    padding: 4px 6px;
-    margin: 0;
-    z-index: 5;
-}
+function scoreClass(r){
 
-/* MAÇ MERKEZİ */
+let x=String(r[2]).match(/(\d+)\s*[-–—:]\s*(\d+)/);
 
-#sports {
-    background: rgba(255,255,255,.76);
-    color: #171717;
-    border: 2px solid #890c31;
-    border-radius: 20px;
-    padding: 10px;
-    gap: 8px;
-}
+if(!x||+x[1]===+x[2])return '';
 
-#tabs {
-    height: 41px;
-}
+return (
+(GS(r[1])&&+x[1]>+x[2])||
+(GS(r[3])&&+x[2]>+x[1])
+)?'win':'loss';
 
-#tabs button {
-    background: rgba(255,255,255,.8);
-    color: #890c31;
-    border: 1px solid #890c31;
-    font-size: 21px;
-}
-
-#tabs .active {
-    background: #890c31;
-    color: #ffdc35;
-    border-color: #890c31;
-}
-
-#sportsBody {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    min-height: 0;
-}
-
-.matchHead {
-    color: #890c31;
-    font-size: 19px;
-    font-weight: 900;
-    margin: 0;
-    line-height: 23px;
-    flex-shrink: 0;
-}
-
-.match {
-    display: grid;
-    grid-template-columns: 88px minmax(0,1fr) 52px minmax(0,1fr);
-    align-items: center;
-    gap: 6px;
-    min-height: 38px;
-    flex-shrink: 0;
-    padding: 5px 7px;
-    border-radius: 7px;
-    background: rgba(255,255,255,.65);
-    color: #171717;
-    font-size: 15px;
-}
-
-.match b {
-    overflow-wrap: anywhere;
-    line-height: 17px;
-}
-
-.match .score {
-    color: #ffffff;
-    background: #777777;
-    border-radius: 5px;
-    padding: 4px 2px;
-    white-space: nowrap;
-}
-
-.match .score.win {
-    background: #218539;
-}
-
-.match .score.draw {
-    background: #777777;
-}
-
-.match .score.loss {
-    background: #c62828;
-}
-
-/* SIRADAKİ MAÇ */
-
-.next {
-    background: rgba(255,255,255,.8);
-    border: 2px solid #890c31;
-    border-radius: 12px;
-    color: #890c31;
-    padding: 8px 10px;
-    text-align: center;
-    flex-shrink: 0;
-}
-
-.next strong {
-    display: block;
-    font-size: 23px;
-    line-height: 27px;
-    margin: 5px 0;
-    color: #890c31;
-}
-
-.next small {
-    font-size: 14px;
-    color: #222222;
-}
-
-#countdown {
-    color: #890c31;
-    font-size: 15px;
-    font-weight: bold;
-    margin-top: 4px;
-}
-
-/* SONRAKİ ÜÇ MAÇ */
-
-.future {
-    display: grid;
-    grid-template-columns: 92px minmax(0,1fr) 100px;
-    align-items: center;
-    gap: 5px;
-    min-height: 38px;
-    padding: 5px 7px;
-    border-radius: 7px;
-    background: rgba(255,255,255,.65);
-    color: #171717;
-    font-size: 14px;
-    flex-shrink: 0;
-}
-
-.future span {
-    min-width: 0;
-    color: #890c31;
-    font-weight: bold;
-}
-
-.future b {
-    overflow-wrap: anywhere;
-    line-height: 16px;
-}
-
-.future small {
-    color: #333333;
-    font-size: 12px;
-    text-align: right;
 }
 
 /* PUAN DURUMU */
 
-#sports .panel {
-    background: rgba(255,255,255,.45);
-    border: 1px solid #890c31;
-    color: #171717;
+function table(title,rows){
+
+return '<div class="panel"><h2>'+E(title)+'</h2><table><colgroup><col style="width:29px"><col style="width:142px"><col span="8"></colgroup><thead><tr>'+
+
+['#','Takım','O','G','B','M','AG','YG','AV','P'].map(x=>'<th>'+x+'</th>').join('')+
+
+'</tr></thead><tbody>'+
+
+rows.slice(0,5).map(r=>
+'<tr class="'+(GS(r[1])?'gs':'')+'">'+
+r.map(x=>'<td>'+E(x)+'</td>').join('')+
+'</tr>'
+).join('')+
+
+'</tbody></table></div>';
+
 }
 
-#sports .panel h2 {
-    color: #890c31;
+/* MAÇ MERKEZİ EKRANI */
+
+function render(){
+
+$('matchTab').classList.toggle('active',mode==='match');
+
+$('leagueTab').classList.toggle('active',mode==='league');
+
+$('sportsBody').classList.toggle('matchMode',mode==='match');
+
+if(mode==='league'){
+
+$('sportsBody').innerHTML=standings
+
+?table('SÜPER LİG · İLK 5',standings.league)+
+table('ŞAMPİYONLAR LİGİ',standings.champions)
+
+:'<div class="sportsMessage">'+E(sportsStatus)+'</div>';
+
+}else{
+
+const n=matches.next;
+
+const date=Number.isFinite(Date.parse(n.date))
+
+?fmt(new Date(n.date),{
+day:'numeric',
+month:'long',
+hour:'2-digit',
+minute:'2-digit'
+})
+
+:(n.dateLabel||'Tarih bekleniyor');
+
+const channel=n.broadcast&&n.broadcast!=='—'
+?n.broadcast
+:'Yayıncı bekleniyor';
+
+const recent=Array.from(
+{length:3},
+(_,i)=>matches.recent[i]||
+['—','Sonuç bekleniyor','—','']
+);
+
+const future=Array.from(
+{length:3},
+(_,i)=>matches.future[i]||
+['—','Maç bilgisi bekleniyor','']
+);
+
+$('sportsBody').innerHTML=
+
+'<h3 class="matchHead">SON 3 MAÇ'+
+
+(matches===verified?'<small>29 Ara verisi</small>':'')+
+
+'</h3>'+
+
+recent.map(r=>
+
+'<div class="match">'+
+
+'<span>'+E(shortDate(r[0]))+'</span>'+
+
+'<b>'+E(r[1])+'</b>'+
+
+'<b class="score '+scoreClass(r)+'">'+E(r[2])+'</b>'+
+
+'<b>'+E(r[3])+'</b>'+
+
+'</div>'
+
+).join('')+
+
+'<div class="next">'+
+
+'<small>SIRADAKİ MAÇ · '+E(n.competition)+'</small>'+
+
+'<strong>'+E(n.home)+' – '+E(n.away)+'</strong>'+
+
+'<div class="nextInfo">'+
+
+'<small>'+E(date)+'</small>'+
+
+'<span class="broadcast">'+E(channel)+'</span>'+
+
+'</div>'+
+
+'<div id="countdown"></div>'+
+
+'</div>'+
+
+'<h3 class="matchHead">SONRAKİ 3 MAÇ</h3>'+
+
+future.map(r=>
+
+'<div class="future">'+
+
+'<span>'+E(shortDate(r[0],true))+'</span>'+
+
+'<b>'+E(r[1])+'</b>'+
+
+'<small>'+E(r[2])+'</small>'+
+
+'</div>'
+
+).join('');
+
 }
 
-#sports .panel h2 small {
-    color: #555555;
+tick();
+
 }
 
-#sports table {
-    color: #171717;
+$('matchTab').onclick=()=>{
+
+mode='match';
+
+put('sports-tab',mode);
+
+render();
+
+};
+
+$('leagueTab').onclick=()=>{
+
+mode='league';
+
+put('sports-tab',mode);
+
+render();
+
+};
+
+/* MEVCUT AYARLAR VE KUMANDA */
+
+function openSettings(){
+
+updateThemeButtons();
+
+$('settings').classList.add('open');
+
+$('shortcutSettings').focus();
+
 }
 
-#sports th {
-    color: #890c31;
+function closeSettings(){
+
+$('settings').classList.remove('open');
+
+$('nav').lastElementChild.focus();
+
 }
 
-#sports td {
-    background: rgba(255,255,255,.55);
+window.closeSettingsIfOpen=()=>{
+
+if($('settings').classList.contains('open')){
+
+closeSettings();
+
+return true;
+
 }
 
-#sports .gs td {
-    background: #890c31;
-    color: #ffdf00;
+return false;
+
+};
+
+$('closeSettings').onclick=closeSettings;
+
+$('shortcutSettings').onclick=()=>{
+
+closeSettings();
+
+if(window.openAppShortcuts)window.openAppShortcuts();
+
+};
+
+$('homeSettings').onclick=()=>{
+
+if(!native('setHomeLauncher'))
+tell('Bu işlem Android TV sürümünde çalışır.');
+
+};
+
+$('deviceSettings').onclick=()=>{
+
+if(!native('settings'))
+tell('Cihaz ayarları Android uygulamasından açılır.');
+
+};
+
+document.addEventListener('keydown',e=>{
+
+if(e.key==='Escape'&&window.closeSettingsIfOpen()){
+
+e.preventDefault();
+
+return;
+
 }
 
-#sportsBody.matchMode {
-    overflow-y: auto;
-    scrollbar-width: thin;
+if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+
+let cur=document.activeElement;
+
+if(['INPUT','TEXTAREA'].includes(cur.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key))return;
+
+let modal=$('settings').classList.contains('open');
+
+let list=Array.from(
+(modal?$('settings'):stage).querySelectorAll('button,input,textarea')
+).filter(x=>x.getClientRects().length&&(modal||!x.closest('#settings')));
+
+if(!list.includes(cur)){
+
+if(list[0])list[0].focus();
+
+e.preventDefault();
+
+return;
+
 }
-</style>
 
-<script>
-(function () {
-    'use strict';
+let a=cur.getBoundingClientRect();
 
-    /* SAAT DÜZENLEMESİ */
+let cx=a.left+a.width/2;
 
-    const clockFace = document.getElementById('face');
-    const digitalClock = document.getElementById('digital');
+let cy=a.top+a.height/2;
 
-    if (clockFace && digitalClock) {
+let best=null,min=Infinity;
 
-        clockFace.appendChild(digitalClock);
+list.forEach(b=>{
 
-        clockFace.querySelectorAll('.num')
-            .forEach(function(n) {
-                n.remove();
-            });
+if(b===cur)return;
 
-        for (let i = 1; i <= 24; i++) {
+let r=b.getBoundingClientRect();
 
-            const number = document.createElement('span');
-            const angle = i * Math.PI / 12;
+let dx=r.left+r.width/2-cx;
 
-            number.className = 'num';
-            number.textContent = i;
-            number.dataset.number = i;
+let dy=r.top+r.height/2-cy;
 
-            number.style.left =
-                (81 + 70 * Math.sin(angle)) + 'px';
+let along=e.key==='ArrowRight'?dx:e.key==='ArrowLeft'?-dx:e.key==='ArrowDown'?dy:-dy;
 
-            number.style.top =
-                (81 - 70 * Math.cos(angle)) + 'px';
+let cross=e.key==='ArrowRight'||e.key==='ArrowLeft'?Math.abs(dy):Math.abs(dx);
 
-            clockFace.appendChild(number);
-        }
+if(along>4&&along+cross*3<min){
 
-        function updateMamirClock() {
+min=along+cross*3;
 
-            const now = new Date();
+best=b;
 
-            const timeParts = new Intl.DateTimeFormat(
-                'en-GB',
-                {
-                    timeZone: 'Europe/Istanbul',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hourCycle: 'h23'
-                }
-            ).formatToParts(now);
+}
 
-            const values = {};
+});
 
-            timeParts.forEach(function(p) {
-                values[p.type] = Number(p.value);
-            });
+if(best){
 
-            const h = values.hour;
-            const m = values.minute;
-            const s = values.second;
+e.preventDefault();
 
-            const two = function(n) {
-                return String(n).padStart(2,'0');
-            };
+best.focus();
 
-            digitalClock.textContent =
-                two(h) + ':' + two(m);
+}
 
-            document.getElementById('hour')
-                .style.transform =
-                'translateX(-50%) rotate(' +
-                ((h + m / 60 + s / 3600) * 15) +
-                'deg)';
+});
 
-            document.getElementById('minute')
-                .style.transform =
-                'translateX(-50%) rotate(' +
-                ((m + s / 60) * 6) +
-                'deg)';
+render();
 
-            document.getElementById('second')
-                .style.transform =
-                'translateX(-50%) rotate(' +
-                (s * 6) +
-                'deg)';
+setInterval(tick,1000);
 
-            const hourNumber = h === 0 ? 24 : h;
+requestAnimationFrame(()=>$('nav').firstElementChild.focus());
 
-            const minuteNumber =
-                Math.round(m * 24 / 60) % 24 || 24;
+/* MEVCUT UYGULAMA KISAYOLLARI */
 
-            clockFace.querySelectorAll('.num')
-                .forEach(function(n) {
+(function(){
 
-                    const value = Number(n.dataset.number);
+'use strict';
 
-                    n.classList.toggle(
-                        'selected',
-                        value === hourNumber ||
-                        value === minuteNumber
-                    );
-                });
-        }
+const host=document.getElementById('apps');
 
-        updateMamirClock();
-        setInterval(updateMamirClock,1000);
-    }
+const storage='mamir.apps.favorites.v2';
 
-    /* MAÇ MERKEZİ DÜZENLEMESİ */
+let items=[],installed=[],offset=0,picker=null,returnFocus=5,loading=false;
 
-    const sportsBody =
-        document.getElementById('sportsBody');
+try{
 
-    if (!sportsBody) return;
+const v=JSON.parse(localStorage.getItem(storage)||'[]');
 
-    function isGalatasaray(name) {
-        return /galatasaray/i.test(String(name));
-    }
+if(Array.isArray(v))
+items=v.filter(a=>a&&typeof a.pkg==='string'&&typeof a.name==='string');
 
-    function colorScores() {
+}catch(e){}
 
-        const rows = sportsBody.querySelectorAll('.match');
+const save=()=>{
 
-        rows.forEach(function(row) {
+try{
 
-            const score = row.querySelector('.score');
+localStorage.setItem(storage,JSON.stringify(items));
 
-            if (!score) return;
+}catch(e){}
 
-            const children = row.children;
+};
 
-            if (children.length < 4) return;
+const maxOffset=()=>Math.max(0,items.length-5);
 
-            const home = children[1].textContent;
-            const away = children[3].textContent;
+function clamp(){
 
-            const result = score.textContent.match(
-                /(\d+)\s*[-–—:]\s*(\d+)/
-            );
+offset=Math.max(0,Math.min(offset,maxOffset()));
 
-            score.classList.remove(
-                'win','draw','loss'
-            );
+}
 
-            if (!result) return;
+function appIcon(a){
 
-            const a = Number(result[1]);
-            const b = Number(result[2]);
+const i=document.createElement('img');
 
-            if (!isGalatasaray(home) &&
-                !isGalatasaray(away)) return;
+i.alt='';
 
-            if (a === b) {
-                score.classList.add('draw');
-                return;
-            }
+i.className='installedIcon';
 
-            const won = isGalatasaray(home)
-                ? a > b
-                : b > a;
+if(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(a.icon||''))
+i.src=a.icon;
 
-            score.classList.add(
-                won ? 'win' : 'loss'
-            );
-        });
-    }
+return i;
 
-    function addMissingRows(selector, expected, parent) {
+}
 
-        const count =
-            parent.querySelectorAll(selector).length;
+let cells=[];
 
-        for (let i = count; i < expected; i++) {
+for(let i=0;i<6;i++){
 
-            const row = document.createElement('div');
+const b=document.createElement('button');
 
-            row.className =
-                selector === '.match' ? 'match' : 'future';
+b.className='app mamirTile';
 
-            if (selector === '.match') {
+b.dataset.appslot=i;
 
-                row.innerHTML =
-                    '<span>—</span>' +
-                    '<b>Veri yok</b>' +
-                    '<b class="score">—</b>' +
-                    '<b>—</b>';
+b.addEventListener('click',()=>{
 
-                const next =
-                    parent.querySelector('.next');
+const a=i<5?items[offset+i]:null;
 
-                parent.insertBefore(row,next);
+if(a){
 
-            } else {
+if(!native('launchInstalledApp',a.pkg))
+tell('Bu işlem televizyonda çalışır.');
 
-                row.innerHTML =
-                    '<span>—</span>' +
-                    '<b>Maç bilgisi bekleniyor</b>' +
-                    '<small>—</small>';
+}else{
 
-                parent.appendChild(row);
-            }
-        }
-    }
+openPicker(i);
 
-    function updateMatchCenter() {
+}
 
-        const active =
-            document.getElementById('matchTab');
+});
 
-        const matchMode =
-            active && active.classList.contains('active');
+host.appendChild(b);
 
-        sportsBody.classList.toggle(
-            'matchMode',
-            Boolean(matchMode)
-        );
+cells.push(b);
 
-        if (!matchMode) return;
+}
 
-        if (!sportsBody.querySelector('.next')) return;
+function paint(){
 
-        addMissingRows('.match',3,sportsBody);
-        addMissingRows('.future',3,sportsBody);
+clamp();
 
-        colorScores();
-    }
+cells.forEach((b,i)=>{
 
-    const observer = new MutationObserver(function() {
-        updateMatchCenter();
-    });
+b.textContent='';
 
-    observer.observe(sportsBody,{
-        childList: true,
-        subtree: false
-    });
+const a=i<5?items[offset+i]:null;
 
-    updateMatchCenter();
+if(a){
+
+b.append(appIcon(a));
+
+const s=document.createElement('span');
+
+s.textContent=a.name;
+
+b.append(s);
+
+b.setAttribute('aria-label',a.name);
+
+}else{
+
+const s=document.createElement('b');
+
+s.textContent='+';
+
+b.append(s);
+
+b.setAttribute('aria-label','Uygulama ekle');
+
+}
+
+b.classList.toggle('mamirPlus',!a);
+
+});
+
+}
+
+function shift(dir){
+
+offset+=dir;
+
+clamp();
+
+paint();
+
+}
+
+function closePicker(){
+
+if(!picker)return false;
+
+picker.remove();
+
+picker=null;
+
+cells[returnFocus].focus();
+
+return true;
+
+}
+
+function populate(){
+
+if(!picker)return;
+
+const list=picker.querySelector('.mamirAppList');
+
+list.textContent='';
+
+if(loading){
+
+list.textContent='Yüklü uygulamalar açılıyor…';
+
+return;
+
+}
+
+if(!installed.length){
+
+list.textContent='Açılabilir uygulama bulunamadı.';
+
+return;
+
+}
+
+installed.forEach(a=>{
+
+const b=document.createElement('button');
+
+b.className='mamirPickRow';
+
+b.append(appIcon(a));
+
+const n=document.createElement('span');
+
+n.textContent=a.name;
+
+b.append(n);
+
+const action=document.createElement('strong');
+
+const index=items.findIndex(x=>x.pkg===a.pkg);
+
+action.textContent=index<0?'Ekle':'Kaldır';
+
+b.append(action);
+
+b.onclick=()=>{
+
+const old=items.findIndex(x=>x.pkg===a.pkg);
+
+if(old<0){
+
+items.push(a);
+
+offset=maxOffset();
+
+}else{
+
+items.splice(old,1);
+
+}
+
+save();
+
+paint();
+
+populate();
+
+const all=Array.from(list.querySelectorAll('button'));
+
+const replacement=all.find(x=>x.dataset.pkg===a.pkg);
+
+if(replacement)replacement.focus();
+
+};
+
+b.dataset.pkg=a.pkg;
+
+list.append(b);
+
+});
+
+}
+
+function openPicker(i){
+
+if(picker)return;
+
+returnFocus=i;
+
+loading=true;
+
+picker=document.createElement('div');
+
+picker.id='mamirAppPicker';
+
+picker.setAttribute('role','dialog');
+
+picker.setAttribute('aria-label','Uygulamalar');
+
+const panel=document.createElement('div');
+
+panel.className='mamirAppPanel';
+
+const head=document.createElement('div');
+
+head.className='mamirAppHead';
+
+const title=document.createElement('strong');
+
+title.textContent='Uygulamalar';
+
+head.append(title);
+
+const close=document.createElement('button');
+
+close.textContent='Kapat';
+
+close.onclick=closePicker;
+
+head.append(close);
+
+panel.append(head);
+
+const list=document.createElement('div');
+
+list.className='mamirAppList';
+
+panel.append(list);
+
+picker.append(panel);
+
+document.getElementById('stage').append(picker);
+
+populate();
+
+close.focus();
+
+if(!native('listInstalledApps')){
+
+loading=false;
+
+list.textContent='Yüklü uygulamalar yalnızca Android TV sürümünde gösterilir.';
+
+}
+
+}
+
+window.openAppShortcuts=()=>openPicker(5);
+
+window.MamirInstalledApps=function(raw){
+
+try{
+
+const all=typeof raw==='string'?JSON.parse(raw):raw;
+
+if(!Array.isArray(all))throw Error();
+
+installed=all.filter(a=>a&&typeof a.pkg==='string'&&typeof a.name==='string');
+
+const byPackage=new Map(installed.map(a=>[a.pkg,a]));
+
+items=items.map(a=>byPackage.get(a.pkg)||a);
+
+save();
+
+paint();
+
+}catch(e){
+
+installed=[];
+
+}
+
+loading=false;
+
+populate();
+
+};
+
+const oldBack=window.closeSettingsIfOpen;
+
+window.closeSettingsIfOpen=()=>closePicker()||(typeof oldBack==='function'&&oldBack());
+
+document.addEventListener('keydown',e=>{
+
+let c=document.activeElement;
+
+if(picker){
+
+if(e.key==='Escape'||e.key==='Backspace'){
+
+e.preventDefault();
+
+e.stopImmediatePropagation();
+
+closePicker();
+
+return;
+
+}
+
+if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;
+
+e.preventDefault();
+
+e.stopImmediatePropagation();
+
+const bs=Array.from(picker.querySelectorAll('button'));
+
+const current=bs.indexOf(c);
+
+const dir=['ArrowDown','ArrowRight'].includes(e.key)?1:-1;
+
+if(bs.length)
+bs[Math.min(bs.length-1,Math.max(0,current+dir))].focus();
+
+return;
+
+}
+
+if(!cells.includes(c)||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+
+const i=cells.indexOf(c);
+
+e.preventDefault();
+
+e.stopImmediatePropagation();
+
+if(e.key==='ArrowRight'){
+
+if(i<5)cells[i+1].focus();
+
+else shift(1);
+
+}else{
+
+if(i>0)cells[i-1].focus();
+
+else shift(-1);
+
+}
+
+},true);
+
+let touchX=null;
+
+host.addEventListener('touchstart',e=>{
+
+touchX=e.changedTouches[0].clientX;
+
+},{passive:true});
+
+host.addEventListener('touchend',e=>{
+
+if(touchX===null)return;
+
+const dx=e.changedTouches[0].clientX-touchX;
+
+touchX=null;
+
+if(Math.abs(dx)>30)shift(dx<0?1:-1);
+
+},{passive:true});
+
+host.addEventListener('wheel',e=>{
+
+if(e.deltaX||e.shiftKey){
+
+e.preventDefault();
+
+shift((e.deltaX||e.deltaY)>0?1:-1);
+
+}
+
+},{passive:false});
+
+paint();
 
 })();
+
+/* OTOMATİK SPOR VERİSİ */
+
+(function(){
+
+const key='mamir.sports.auto.v1';
+
+const fixtureKey='mamir.sports.fixtures.v2';
+
+const url='https://raw.githubusercontent.com/mamirplay/mamir-tv-launcher/sports-data/mamir-sports.json';
+
+let busy=false;
+let timer=null;
+let lastStandings=0;
+let lastFixtures=0;
+
+function usable(x){
+
+return x&&x.example===false&&Number.isFinite(Date.parse(x.updatedAt));
+
+}
+
+function ingest(x){
+
+if(!usable(x))return;
+
+const stamp=Date.parse(x.updatedAt);
+
+const anchor=new Date(stamp);
+
+const tableOK=a=>
+Array.isArray(a)&&
+a.length>0&&
+a.every(r=>Array.isArray(r)&&r.length===10);
+
+/* PUAN DURUMUNU MEVCUT KAYNAKTAN KORU */
+
+if(stamp>=lastStandings&&tableOK(x.league)&&tableOK(x.champions)){
+
+standings={
+
+league:x.league,
+
+champions:x.champions
+
+};
+
+lastStandings=stamp;
+
+}
+
+/* ESKİ VE EKSİK FİKSTÜRÜN YENİ LİSTEYİ BOZMASINI ENGELLE */
+
+if(
+stamp>=lastFixtures&&
+Array.isArray(x.recent)&&
+Array.isArray(x.future)&&
+x.next
+){
+
+const recent=x.recent.filter(r=>
+
+Array.isArray(r)&&
+r.length===4&&
+(GS(r[1])||GS(r[3]))&&
+/\d+\s*[-–—:]\s*\d+/.test(r[2])&&
+Number.isFinite(matchDate(r[0],anchor))&&
+matchDate(r[0],anchor)<=Date.now()
+
+).sort((a,b)=>matchDate(b[0],anchor)-matchDate(a[0],anchor));
+
+const n=x.next;
+
+const nextTime=Date.parse(n.date);
+
+const first=recent.length
+?matchDate(recent[0][0],anchor)
+:NaN;
+
+const afterVerified=first>=Date.parse('2027-01-04T00:00:00+03:00');
+
+if(
+
+recent.length>=3&&
+afterVerified&&
+Number.isFinite(nextTime)&&
+nextTime>first&&
+(GS(n.home)||GS(n.away))&&
+typeof n.competition==='string'
+
+){
+
+const future=x.future.filter(r=>
+
+Array.isArray(r)&&
+r.length===3&&
+GS(r[1])&&
+Number.isFinite(matchDate(r[0],anchor))&&
+matchDate(r[0],anchor)>nextTime
+
+).sort((a,b)=>matchDate(a[0],anchor)-matchDate(b[0],anchor));
+
+matches={
+
+recent:recent.slice(0,3),
+
+next:n,
+
+future:future.slice(0,3)
+
+};
+
+lastFixtures=stamp;
+
+put(fixtureKey,JSON.stringify(x));
+
+}
+
+}
+
+render();
+
+}
+
+try{
+
+ingest(JSON.parse(get(key,'null')));
+
+ingest(JSON.parse(get(fixtureKey,'null')));
+
+}catch(e){}
+
+function fail(){
+
+busy=false;
+
+clearTimeout(timer);
+
+sportsStatus='Puan durumu şu anda alınamıyor.';
+
+render();
+
+}
+
+window.MamirSportsError=fail;
+
+window.MamirSportsReceive=function(raw){
+
+busy=false;
+
+clearTimeout(timer);
+
+try{
+
+const x=typeof raw==='string'?JSON.parse(raw):raw;
+
+if(!usable(x)){
+
+fail();
+
+return;
+
+}
+
+ingest(x);
+
+if(
+Date.parse(x.updatedAt)>=lastStandings&&
+Date.parse(x.updatedAt)>=lastFixtures
+){
+
+put(key,JSON.stringify(x));
+
+}
+
+}catch(e){
+
+fail();
+
+}
+
+};
+
+async function refresh(){
+
+if(busy)return;
+
+busy=true;
+
+timer=setTimeout(fail,30000);
+
+try{
+
+if(window.Mamir&&typeof window.Mamir.sportsFeed==='function'){
+
+window.Mamir.sportsFeed(url);
+
+return;
+
+}
+
+const r=await fetch(url,{cache:'no-store'});
+
+if(!r.ok)throw Error('HTTP');
+
+window.MamirSportsReceive(await r.text());
+
+}catch(e){
+
+fail();
+
+}
+
+}
+
+refresh();
+
+setInterval(refresh,600000);
+
+window.addEventListener('online',refresh);
+
+})();
+
+/* MEVCUT HAVA DURUMU */
+
+(function(){
+
+const url='https://api.open-meteo.com/v1/forecast?latitude=36.26791&longitude=36.56747&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FIstanbul&forecast_days=1';
+
+const key='mamir.weather.v1';
+
+function display(a){
+
+if(!a||!a.current||!Number.isFinite(a.current.temperature_2m))return false;
+
+let t=a.current.temperature_2m;
+
+let c=a.current.weather_code;
+
+let symbol=c===0?'☀':c<=3?'☁':c>=71&&c<=77?'❄':c>=51?'☂':'☁';
+
+$('temperature').textContent=symbol+' '+Math.round(t)+'°';
+
+const min=a.daily?.temperature_2m_min?.[0];
+
+const max=a.daily?.temperature_2m_max?.[0];
+
+$('weatherDetail').textContent=Number.isFinite(min)&&Number.isFinite(max)
+
+?Math.round(min)+'° / '+Math.round(max)+'°'
+
+:'';
+
+return true;
+
+}
+
+try{
+
+display(JSON.parse(get(key,'null')));
+
+}catch(e){}
+
+window.MamirWeatherReceive=raw=>{
+
+try{
+
+const a=typeof raw==='string'?JSON.parse(raw):raw;
+
+if(display(a))put(key,JSON.stringify(a));
+
+}catch(e){}
+
+};
+
+async function update(){
+
+if(window.Mamir&&typeof Mamir.weatherFeed==='function'){
+
+Mamir.weatherFeed();
+
+return;
+
+}
+
+try{
+
+const r=await fetch(url);
+
+if(r.ok)MamirWeatherReceive(await r.json());
+
+}catch(e){}
+
+}
+
+update();
+
+setInterval(update,1800000);
+
+})();
+
 </script>
 </body>
 </html>
