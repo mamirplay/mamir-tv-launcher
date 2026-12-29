@@ -434,5 +434,511 @@ requestAnimationFrame(()=>$('nav').firstElementChild.focus());
   update();setInterval(update,1800000);
 })();
 </script>
+ <style>
+/* MAMİR TV - SAAT VE MAÇ MERKEZİ */
+
+/* 24 SAATLİK ANALOG SAAT */
+#clock {
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.76);
+}
+
+#face {
+    width: 166px;
+    height: 166px;
+    background: #ffffff;
+    border: 2px solid #890c31;
+    border-radius: 50%;
+    position: relative;
+}
+
+#face .num {
+    width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    color: #171717;
+    border-radius: 50%;
+}
+
+#face .num.selected {
+    background: #b50022;
+    color: #ffdf00;
+}
+
+#hour {
+    height: 43px;
+    width: 5px;
+    background: #890c31;
+    z-index: 2;
+}
+
+#minute {
+    height: 57px;
+    width: 3px;
+    background: #222222;
+    z-index: 2;
+}
+
+#second {
+    height: 64px;
+    width: 1.5px;
+    background: #c40025;
+    z-index: 2;
+}
+
+#pivot {
+    z-index: 3;
+}
+
+#digital {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 23px;
+    font-weight: 900;
+    color: #890c31;
+    background: #ffffff;
+    border: 1px solid #890c31;
+    border-radius: 7px;
+    padding: 4px 6px;
+    margin: 0;
+    z-index: 5;
+}
+
+/* MAÇ MERKEZİ */
+
+#sports {
+    background: rgba(255,255,255,.76);
+    color: #171717;
+    border: 2px solid #890c31;
+    border-radius: 20px;
+    padding: 10px;
+    gap: 8px;
+}
+
+#tabs {
+    height: 41px;
+}
+
+#tabs button {
+    background: rgba(255,255,255,.8);
+    color: #890c31;
+    border: 1px solid #890c31;
+    font-size: 21px;
+}
+
+#tabs .active {
+    background: #890c31;
+    color: #ffdc35;
+    border-color: #890c31;
+}
+
+#sportsBody {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-height: 0;
+}
+
+.matchHead {
+    color: #890c31;
+    font-size: 19px;
+    font-weight: 900;
+    margin: 0;
+    line-height: 23px;
+    flex-shrink: 0;
+}
+
+.match {
+    display: grid;
+    grid-template-columns: 88px minmax(0,1fr) 52px minmax(0,1fr);
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    flex-shrink: 0;
+    padding: 5px 7px;
+    border-radius: 7px;
+    background: rgba(255,255,255,.65);
+    color: #171717;
+    font-size: 15px;
+}
+
+.match b {
+    overflow-wrap: anywhere;
+    line-height: 17px;
+}
+
+.match .score {
+    color: #ffffff;
+    background: #777777;
+    border-radius: 5px;
+    padding: 4px 2px;
+    white-space: nowrap;
+}
+
+.match .score.win {
+    background: #218539;
+}
+
+.match .score.draw {
+    background: #777777;
+}
+
+.match .score.loss {
+    background: #c62828;
+}
+
+/* SIRADAKİ MAÇ */
+
+.next {
+    background: rgba(255,255,255,.8);
+    border: 2px solid #890c31;
+    border-radius: 12px;
+    color: #890c31;
+    padding: 8px 10px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.next strong {
+    display: block;
+    font-size: 23px;
+    line-height: 27px;
+    margin: 5px 0;
+    color: #890c31;
+}
+
+.next small {
+    font-size: 14px;
+    color: #222222;
+}
+
+#countdown {
+    color: #890c31;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+/* SONRAKİ ÜÇ MAÇ */
+
+.future {
+    display: grid;
+    grid-template-columns: 92px minmax(0,1fr) 100px;
+    align-items: center;
+    gap: 5px;
+    min-height: 38px;
+    padding: 5px 7px;
+    border-radius: 7px;
+    background: rgba(255,255,255,.65);
+    color: #171717;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.future span {
+    min-width: 0;
+    color: #890c31;
+    font-weight: bold;
+}
+
+.future b {
+    overflow-wrap: anywhere;
+    line-height: 16px;
+}
+
+.future small {
+    color: #333333;
+    font-size: 12px;
+    text-align: right;
+}
+
+/* PUAN DURUMU */
+
+#sports .panel {
+    background: rgba(255,255,255,.45);
+    border: 1px solid #890c31;
+    color: #171717;
+}
+
+#sports .panel h2 {
+    color: #890c31;
+}
+
+#sports .panel h2 small {
+    color: #555555;
+}
+
+#sports table {
+    color: #171717;
+}
+
+#sports th {
+    color: #890c31;
+}
+
+#sports td {
+    background: rgba(255,255,255,.55);
+}
+
+#sports .gs td {
+    background: #890c31;
+    color: #ffdf00;
+}
+
+#sportsBody.matchMode {
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+</style>
+
+<script>
+(function () {
+    'use strict';
+
+    /* SAAT DÜZENLEMESİ */
+
+    const clockFace = document.getElementById('face');
+    const digitalClock = document.getElementById('digital');
+
+    if (clockFace && digitalClock) {
+
+        clockFace.appendChild(digitalClock);
+
+        clockFace.querySelectorAll('.num')
+            .forEach(function(n) {
+                n.remove();
+            });
+
+        for (let i = 1; i <= 24; i++) {
+
+            const number = document.createElement('span');
+            const angle = i * Math.PI / 12;
+
+            number.className = 'num';
+            number.textContent = i;
+            number.dataset.number = i;
+
+            number.style.left =
+                (81 + 70 * Math.sin(angle)) + 'px';
+
+            number.style.top =
+                (81 - 70 * Math.cos(angle)) + 'px';
+
+            clockFace.appendChild(number);
+        }
+
+        function updateMamirClock() {
+
+            const now = new Date();
+
+            const timeParts = new Intl.DateTimeFormat(
+                'en-GB',
+                {
+                    timeZone: 'Europe/Istanbul',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hourCycle: 'h23'
+                }
+            ).formatToParts(now);
+
+            const values = {};
+
+            timeParts.forEach(function(p) {
+                values[p.type] = Number(p.value);
+            });
+
+            const h = values.hour;
+            const m = values.minute;
+            const s = values.second;
+
+            const two = function(n) {
+                return String(n).padStart(2,'0');
+            };
+
+            digitalClock.textContent =
+                two(h) + ':' + two(m);
+
+            document.getElementById('hour')
+                .style.transform =
+                'translateX(-50%) rotate(' +
+                ((h + m / 60 + s / 3600) * 15) +
+                'deg)';
+
+            document.getElementById('minute')
+                .style.transform =
+                'translateX(-50%) rotate(' +
+                ((m + s / 60) * 6) +
+                'deg)';
+
+            document.getElementById('second')
+                .style.transform =
+                'translateX(-50%) rotate(' +
+                (s * 6) +
+                'deg)';
+
+            const hourNumber = h === 0 ? 24 : h;
+
+            const minuteNumber =
+                Math.round(m * 24 / 60) % 24 || 24;
+
+            clockFace.querySelectorAll('.num')
+                .forEach(function(n) {
+
+                    const value = Number(n.dataset.number);
+
+                    n.classList.toggle(
+                        'selected',
+                        value === hourNumber ||
+                        value === minuteNumber
+                    );
+                });
+        }
+
+        updateMamirClock();
+        setInterval(updateMamirClock,1000);
+    }
+
+    /* MAÇ MERKEZİ DÜZENLEMESİ */
+
+    const sportsBody =
+        document.getElementById('sportsBody');
+
+    if (!sportsBody) return;
+
+    function isGalatasaray(name) {
+        return /galatasaray/i.test(String(name));
+    }
+
+    function colorScores() {
+
+        const rows = sportsBody.querySelectorAll('.match');
+
+        rows.forEach(function(row) {
+
+            const score = row.querySelector('.score');
+
+            if (!score) return;
+
+            const children = row.children;
+
+            if (children.length < 4) return;
+
+            const home = children[1].textContent;
+            const away = children[3].textContent;
+
+            const result = score.textContent.match(
+                /(\d+)\s*[-–—:]\s*(\d+)/
+            );
+
+            score.classList.remove(
+                'win','draw','loss'
+            );
+
+            if (!result) return;
+
+            const a = Number(result[1]);
+            const b = Number(result[2]);
+
+            if (!isGalatasaray(home) &&
+                !isGalatasaray(away)) return;
+
+            if (a === b) {
+                score.classList.add('draw');
+                return;
+            }
+
+            const won = isGalatasaray(home)
+                ? a > b
+                : b > a;
+
+            score.classList.add(
+                won ? 'win' : 'loss'
+            );
+        });
+    }
+
+    function addMissingRows(selector, expected, parent) {
+
+        const count =
+            parent.querySelectorAll(selector).length;
+
+        for (let i = count; i < expected; i++) {
+
+            const row = document.createElement('div');
+
+            row.className =
+                selector === '.match' ? 'match' : 'future';
+
+            if (selector === '.match') {
+
+                row.innerHTML =
+                    '<span>—</span>' +
+                    '<b>Veri yok</b>' +
+                    '<b class="score">—</b>' +
+                    '<b>—</b>';
+
+                const next =
+                    parent.querySelector('.next');
+
+                parent.insertBefore(row,next);
+
+            } else {
+
+                row.innerHTML =
+                    '<span>—</span>' +
+                    '<b>Maç bilgisi bekleniyor</b>' +
+                    '<small>—</small>';
+
+                parent.appendChild(row);
+            }
+        }
+    }
+
+    function updateMatchCenter() {
+
+        const active =
+            document.getElementById('matchTab');
+
+        const matchMode =
+            active && active.classList.contains('active');
+
+        sportsBody.classList.toggle(
+            'matchMode',
+            Boolean(matchMode)
+        );
+
+        if (!matchMode) return;
+
+        if (!sportsBody.querySelector('.next')) return;
+
+        addMissingRows('.match',3,sportsBody);
+        addMissingRows('.future',3,sportsBody);
+
+        colorScores();
+    }
+
+    const observer = new MutationObserver(function() {
+        updateMatchCenter();
+    });
+
+    observer.observe(sportsBody,{
+        childList: true,
+        subtree: false
+    });
+
+    updateMatchCenter();
+
+})();
+</script>
 </body>
 </html>
