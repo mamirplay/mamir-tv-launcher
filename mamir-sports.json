@@ -1,0 +1,174 @@
+{
+  "example": false,
+  "source": "SportAPI",
+  "updatedAt": "2026-12-29T01:53:57.157455+00:00",
+  "league": [
+    [
+      1,
+      "Galatasaray",
+      16,
+      12,
+      3,
+      1,
+      38,
+      20,
+      "+18",
+      39
+    ],
+    [
+      2,
+      "Beşiktaş",
+      16,
+      11,
+      2,
+      3,
+      40,
+      18,
+      "+22",
+      35
+    ],
+    [
+      3,
+      "Trabzonspor",
+      16,
+      11,
+      1,
+      4,
+      32,
+      12,
+      "+20",
+      34
+    ],
+    [
+      4,
+      "Amed",
+      16,
+      10,
+      3,
+      3,
+      38,
+      19,
+      "+19",
+      33
+    ],
+    [
+      5,
+      "Kocaelispor",
+      16,
+      9,
+      3,
+      4,
+      21,
+      14,
+      "+7",
+      30
+    ]
+  ],
+  "champions": [
+    [
+      10,
+      "Aston Villa",
+      6,
+      3,
+      1,
+      2,
+      13,
+      8,
+      "+5",
+      10
+    ],
+    [
+      11,
+      "Man City",
+      6,
+      3,
+      1,
+      2,
+      15,
+      11,
+      "+4",
+      10
+    ],
+    [
+      12,
+      "Galatasaray",
+      6,
+      3,
+      1,
+      2,
+      12,
+      12,
+      "0",
+      10
+    ],
+    [
+      13,
+      "Inter Milan",
+      6,
+      3,
+      0,
+      3,
+      11,
+      8,
+      "+3",
+      9
+    ],
+    [
+      14,
+      "Porto",
+      6,
+      3,
+      0,
+      3,
+      9,
+      8,
+      "+1",
+      9
+    ]
+  ],
+  "recent": [
+    [
+      "19 Ara",
+      "Galatasaray",
+      "1–1",
+      "Alanyaspor"
+    ],
+    [
+      "12 Ara",
+      "Eyüpspor",
+      "0–4",
+      "Galatasaray"
+    ],
+    [
+      "8 Ara",
+      "AEK Athens",
+      "3–3",
+      "Galatasaray"
+    ]
+  ],
+  "next": {
+    "competition": "Süper Lig",
+    "home": "Gaziantep FK",
+    "away": "Galatasaray",
+    "date": "2027-01-15T20:00:00+03:00",
+    "dateLabel": "15 Oca",
+    "broadcast": ""
+  },
+  "future": [
+    [
+      "19 Oca · 20:45",
+      "Galatasaray – Feyenoord",
+      "Şampiyonlar Ligi"
+    ],
+    [
+      "23 Oca · 16:00",
+      "Çorum – Galatasaray",
+      "Süper Lig"
+    ],
+    [
+      "27 Oca · 23:00",
+      "PSG – Galatasaray",
+      "Şampiyonlar Ligi"
+    ]
+  ]
+}
