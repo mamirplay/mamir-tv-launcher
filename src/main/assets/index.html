@@ -13,27 +13,12 @@ button{cursor:pointer;color:inherit;font-weight:bold;outline:none}
 button:focus,input:focus,textarea:focus,select:focus{outline:4px solid #ffba13;outline-offset:-3px;box-shadow:0 0 12px #ffb400}
 #nav{position:absolute;left:30px;top:20px;width:1476px;height:53px;display:flex;padding:3px;gap:3px;background:#fff4e9;border:1.5px solid #dca0ad;border-radius:30px}
 #nav button{flex:1;background:none;border:0;border-radius:26px;font-size:22px}
-#nav button:focus{background:linear-gradient(#ffdb89,#efa62c);color:#730b16}
+#nav #settingsShortcut{flex:0 0 220px;margin-left:18px;background:#ffe3a6;color:#730b16;border:1.5px solid #d9a134}
+#nav #settingsShortcut:focus{background:#f3bd48}
+#nav button:first-child,#nav button:focus{background:linear-gradient(#ffdb89,#efa62c);color:#730b16}
 #apps{position:absolute;left:31px;top:108px;display:flex;gap:12px;height:81px}
 .app{width:106px;height:81px;border:1px solid #fff9f0;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:15px;color:white;line-height:1.1}
 .app b{font-size:27px;line-height:32px}
-.youtube{background:#fff6ed;color:#141414;border:2px solid #ffbf20}
-.youtube b{background:#dc1825;color:white;padding:0 10px;border-radius:7px;font-size:23px}
-.netflix{background:#100707}
-.netflix b{color:#ef1726;font-size:35px}
-.prime{background:#07508b}
-.disney{background:#061a37}
-.spotify{background:#092016}
-.spotify b{color:#17d659}
-.browser{background:#f3f1ed;color:#222}
-.browser b{color:#890c31}
-#search{position:absolute;left:31px;top:206px;width:609px;height:46px;display:flex;border:1.5px solid #d9a1ab;border-radius:25px;background:#fff2e8;overflow:hidden}
-#search input{min-width:0;flex:1;padding:0 17px;background:transparent;border:0;color:#890c31;font-size:22px}
-#search input::placeholder{color:#890c31;opacity:1}
-#search button{width:52px;border:0;background:none;font-size:31px}
-#videos{display:flex;gap:10px;position:absolute;left:31px;top:278px}
-.video{width:145px;height:95px;border:1.5px solid #d9a0ac;border-radius:13px;background:#fff1e7;color:#d38b92;font-size:28px}
-.video.saved{color:#910c31;font-size:19px}
 #widgets{position:absolute;left:33px;top:607px;display:flex;gap:9px;height:217px}
 .widget{height:217px;border:1.5px solid #d1a0a8;border-radius:14px;background:#fff3e9;text-align:center;overflow:hidden}
 #calendar{width:207px;padding:11px 5px}
@@ -58,7 +43,7 @@ button:focus,input:focus,textarea:focus,select:focus{outline:4px solid #ffba13;o
 #tabs{display:flex;gap:8px;height:41px;flex-shrink:0}
 #tabs button{flex:1;background:#360914;color:#daa039;border:1.5px solid #a75434;border-radius:12px;font-size:21px}
 #tabs .active{background:linear-gradient(#ffe87b,#f5ae17);color:#630c10;border-color:#f2bb28}
-#sportsBody{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;overflow:auto}
+#sportsBody{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px}
 .panel{border:1.5px solid #b46c27;border-radius:12px;padding:7px;flex:1;min-height:0;overflow:hidden}
 .panel h2{font-size:22px;color:#ffda36;margin:0 0 5px;line-height:26px}
 .panel h2 small{float:right;color:#f4d7a0;font-size:13px;font-weight:normal}
@@ -74,1250 +59,380 @@ td:last-child{border-radius:0 7px 7px 0;font-weight:bold}
 .score{background:#22633e;border-radius:5px;text-align:center;padding:3px}
 .next{padding:10px;border:1.5px solid #f5bd2f;border-radius:12px;background:#410c12;color:#ffda36}
 .next strong{display:block;font-size:25px;margin:6px 0}
-.next small{color:#ff9292;font-size:15px;font-weight:bold}
+.next small{color:#ffebc2;font-size:15px}
 #countdown{color:#ffc3b0;font-size:17px;margin-top:5px}
 .future{background:#ffffff0d;padding:5px 8px;border-radius:7px;font-size:15px;display:flex;gap:8px;align-items:center}
-.future span{min-width:92px;color:#ffdc83}
-.future small{color:#e8cca7}
-#dataStatus{font-size:12px;text-align:right;color:#e5c79c;line-height:14px}
+.future span{min-width:92px;color:#ffdc83}.future small{color:#e8cca7}
 #settings{display:none;position:absolute;inset:0;background:#18060ac9;z-index:10;align-items:center;justify-content:center}
 #settings.open{display:flex}
-#settingsBox{width:950px;max-height:790px;overflow:auto;background:#380a15;border:2px solid #f4c044;border-radius:22px;padding:24px;color:#fff2d6}
-#settingsBox h2{margin:0 0 16px;color:#ffd24b}
+#settingsBox{width:850px;max-height:790px;overflow:auto;background:#380a15;border:2px solid #f4c044;border-radius:22px;padding:24px;color:#fff2d6}
+#settingsBox h2{margin:0;color:#ffd24b}
+.settingsHead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+#settingsBox .settingsActions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#settingsBox .settingsActions button{margin:0;min-height:60px;text-align:left;font-size:20px}
+#settingsBox .settingsActions button:first-child{grid-column:1/-1}
+#settingsBox .settingsVersion{font-size:13px;color:#ecd4b2;margin-top:20px}
 #settingsBox p{margin:15px 0 6px}
 #settingsBox button{background:#f5c34b;color:#650a1d;border:0;padding:11px 15px;border-radius:9px;margin:4px;font-size:17px}
-#settingsBox input,#settingsBox textarea{background:#fff4e7;color:#581226;border:1px solid #dda74d;padding:9px;border-radius:8px}
-#settingsBox textarea{width:100%;height:190px;font:15px monospace}
-#settingsBox input{width:370px}
-#themeList{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.themeChoice{display:flex;flex-direction:column;align-items:center;gap:7px}
-.themeChoice img{width:100%;height:85px;object-fit:cover;border-radius:6px}
+#themeList{display:flex;flex-wrap:wrap;gap:6px}
 #settingsBox .themeChoice[aria-pressed="true"]{background:#fff4e7;box-shadow:inset 0 0 0 2px #d7a028}
-.orderRow{display:flex;align-items:center;justify-content:space-between;background:#ffffff0b;border-radius:8px;padding:4px 10px;margin:3px}
 #toast{position:absolute;display:none;bottom:20px;left:50%;transform:translateX(-50%);z-index:20;background:#3b0914;color:white;padding:12px 20px;border-radius:12px;font-size:20px}
-.empty{padding:16px;text-align:center;color:#f3d5a1;font-size:18px}
+.mamirTile{background:#fff1e7;color:#8b1231;border:1.5px solid #d9a0ac;overflow:hidden;flex:none}
+.mamirTile.mamirPlus b{font-size:43px;line-height:54px;color:#9a1641}
+.mamirTile .installedIcon{width:42px;height:42px;object-fit:contain}
+.mamirTile span{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mamirAppPicker{position:absolute;inset:0;background:#18080cbb;z-index:200;display:flex;align-items:center;justify-content:center}
+.mamirAppPanel{background:#fff2e8;color:#890c31;border:2px solid #d6a14d;border-radius:18px;width:720px;padding:20px;max-height:720px;display:flex;flex-direction:column;gap:14px}
+.mamirAppHead{display:flex;align-items:center;justify-content:space-between;font-size:27px}
+.mamirAppHead button,.mamirPickRow{border:1px solid #d9a0ac;background:#fff8ed;color:#890c31;border-radius:10px;padding:12px}
+.mamirAppList{display:flex;flex-direction:column;gap:7px;overflow:auto;max-height:600px;font-size:22px}
+.mamirPickRow{display:flex;align-items:center;text-align:left;gap:15px;font-size:22px;flex:none}
+.mamirPickRow img{width:48px;height:48px;object-fit:contain}
+.mamirPickRow span{flex:1}
 </style>
 </head>
-
 <body>
 <main id="stage">
-
 <div id="nav"></div>
 <div id="apps"></div>
-
-<form id="search">
-<input id="query" placeholder="İnternette ara" aria-label="İnternette ara">
-<button type="submit" aria-label="Ara">⌕</button>
-</form>
-
-<div id="videos"></div>
-
 <div id="widgets">
-
-<div id="calendar" class="widget">
-<div id="month"></div>
-<div id="days"></div>
+<div id="calendar" class="widget"><div id="month"></div><div id="days"></div></div>
+<div id="weather" class="widget"><div id="temperature">☀ —°</div><div id="city">Reyhanlı</div><div id="weatherDetail">—° / —°</div></div>
+<div id="clock" class="widget"><div id="face"><div class="hand" id="hour"></div><div class="hand" id="minute"></div><div class="hand" id="second"></div><div id="pivot"></div></div><div id="digital">00:00</div></div>
 </div>
-
-<div id="weather" class="widget">
-<div id="temperature">☀ —°</div>
-<div id="city">Reyhanlı</div>
-<div id="weatherDetail">—° / —°</div>
-</div>
-
-<div id="clock" class="widget">
-<div id="face">
-<div class="hand" id="hour"></div>
-<div class="hand" id="minute"></div>
-<div class="hand" id="second"></div>
-<div id="pivot"></div>
-</div>
-<div id="digital">00:00</div>
-</div>
-
-</div>
-
 <section id="sports">
-<div id="tabs">
-<button id="matchTab">MAÇ MERKEZİ</button>
-<button id="leagueTab">PUAN DURUMU</button>
-</div>
+<div id="tabs"><button id="matchTab">MAÇ MERKEZİ</button><button id="leagueTab">PUAN DURUMU</button></div>
 <div id="sportsBody"></div>
-<div id="dataStatus"></div>
 </section>
-
 <div id="settings">
 <div id="settingsBox">
-
-<h2>MAMİR TV Ayarları</h2>
-
-<button id="closeSettings">Kapat</button>
+<div class="settingsHead"><h2>MAMİR TV Ayarları</h2><button id="closeSettings">Kapat ×</button></div>
+<div class="settingsActions">
+<button id="shortcutSettings">Uygulama kısayollarını düzenle</button>
+<button id="homeSettings">Ana ekran olarak ayarla</button>
 <button id="deviceSettings">Cihaz ayarları</button>
-
-<p>Galatasaray temaları:</p>
+</div>
+<p>Arka plan seç:</p>
 <div id="themeList"></div>
-
-<p>Uygulamaların sırasını değiştir:</p>
-<div id="appOrder"></div>
-
-<p>Video kısayollarını değiştir:</p>
-<div id="videoSettings"></div>
-
-<p>Hava durumu:</p>
-<button id="refreshWeather">Yenile</button>
-
-<p>Sıcaklığı elle gir:</p>
-<input id="temp" type="number" placeholder="Örn. 13">
-<button id="saveTemp">Kaydet</button>
-
-<p>Futbol veri bağlantısı:</p>
-<input id="sportsUrl" placeholder="HTTPS veri adresi">
-<button id="saveSportsUrl">Bağla</button>
-<button id="refreshSports">Yenile</button>
-
-<p>Futbol verisi (JSON):</p>
-<textarea id="dataEdit"></textarea>
-<button id="saveData">Kaydet</button>
-
+<div class="settingsVersion">29.12.2026 · Yeni kısayol düzeni</div>
 </div>
 </div>
-
 <div id="toast"></div>
-
 </main>
-
 <script>
 'use strict';
-
 const $=id=>document.getElementById(id);
 const stage=$('stage');
-
-function get(k,d=''){
-try{return localStorage.getItem(k)||d}
-catch(e){return d}
-}
-
-function put(k,v){
-try{localStorage.setItem(k,v)}
-catch(e){}
-}
-
-function fit(){
-stage.style.transform=
-'translate(-50%,-50%) scale('+
-Math.min(innerWidth/1536,innerHeight/864)+')';
-}
-
-window.addEventListener('resize',fit);
-fit();
-
-function tell(s){
-
-$('toast').textContent=s;
-$('toast').style.display='block';
-
-clearTimeout(window.toastTimer);
-
-window.toastTimer=setTimeout(()=>{
-$('toast').style.display='none';
-},2800);
-
-}
-
-function native(method,...args){
-
-try{
-
-if(window.Mamir &&
-typeof window.Mamir[method]==='function'){
-
-window.Mamir[method](...args);
-return true;
-
-}
-
-}catch(e){
-
-tell('İşlem açılamadı.');
-return true;
-
-}
-
-return false;
-
-}
-
-function button(parent,label,fn,cls=''){
-
-let b=document.createElement('button');
-
-b.className=cls;
-b.textContent=label;
-b.onclick=fn;
-
-parent.appendChild(b);
-
-return b;
-
-}
-
-/* TV GİRİŞLERİ */
-
-const inputs=[
-'Uydu',
-'HDMI 1',
-'HDMI 2',
-'HDMI 3',
-'HDMI 4',
-'Ayarlar'
-];
-
+function get(k,d=''){try{return localStorage.getItem(k)||d}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function fit(){stage.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1536,innerHeight/864)+')'}
+window.addEventListener('resize',fit);fit();
+function tell(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',2800)}
+function native(method,...args){try{if(window.Mamir&&typeof window.Mamir[method]==='function'){window.Mamir[method](...args);return true}}catch(e){tell('İşlem açılamadı.');return true}return false}
+function button(parent,label,fn,cls=''){let b=document.createElement('button');b.className=cls;b.textContent=label;b.onclick=fn;parent.appendChild(b);return b}
+const inputs=['Uydu','HDMI 1','HDMI 2','HDMI 3','HDMI 4','Ayarlar'];
 inputs.forEach((n,i)=>{
-
-button($('nav'),n,()=>{
-
-if(i===5){
-
-openSettings();
-
-}else if(!native('input',i)){
-
-tell('TV girişleri Android uygulamasından açılır.');
-
-}
-
+ const b=button($('nav'),n,()=>{if(i===5)openSettings();else if(!native('input',i))tell('TV girişleri Android uygulamasından açılır.')});
+ if(i===5)b.id='settingsShortcut';
 });
-
-});
-
-/* UYGULAMALAR */
-
-const apps=[
-['YouTube','▶','youtube','https://www.youtube.com'],
-['Netflix','N','netflix','https://www.netflix.com'],
-['Prime Video','prime','prime','https://www.primevideo.com'],
-['Disney+','Disney+','disney','https://www.disneyplus.com'],
-['Spotify','●','spotify','https://open.spotify.com'],
-['Tarayıcı','◎','browser','https://www.google.com']
-];
-
-let order=[0,1,2,3,4,5];
-
-try{
-
-let saved=JSON.parse(get('app-order','null'));
-
-if(Array.isArray(saved)&&
-saved.length===6&&
-new Set(saved).size===6&&
-saved.every(x=>Number.isInteger(x)&&x>=0&&x<6)){
-
-order=saved;
-
-}
-
-}catch(e){}
-
-function renderApps(){
-
-$('apps').textContent='';
-
-order.forEach(index=>{
-
-let a=apps[index];
-
-let b=button($('apps'),a[0],()=>{
-
-if(!native('app',a[0]))
-window.open(a[3],'_blank');
-
-},'app '+a[2]);
-
-b.textContent='';
-
-let icon=document.createElement('b');
-let label=document.createElement('span');
-
-icon.textContent=a[1];
-label.textContent=a[0];
-
-b.append(icon,label);
-
-});
-
-}
-
-function moveApp(i,d){
-
-let target=i+d;
-
-if(target<0||target>=order.length)return;
-
-let old=order[i];
-
-order[i]=order[target];
-order[target]=old;
-
-put('app-order',JSON.stringify(order));
-
-renderApps();
-renderAppOrder();
-
-let row=$('appOrder').children[target];
-
-if(row){
-
-let buttons=row.querySelectorAll('button');
-
-if(buttons.length)
-buttons[d<0?0:1].focus();
-
-}
-
-}
-
-function renderAppOrder(){
-
-$('appOrder').textContent='';
-
-order.forEach((index,i)=>{
-
-let row=document.createElement('div');
-row.className='orderRow';
-
-let label=document.createElement('strong');
-label.textContent=(i+1)+' — '+apps[index][0];
-
-let controls=document.createElement('div');
-
-let left=button(controls,'←',()=>moveApp(i,-1));
-let right=button(controls,'→',()=>moveApp(i,1));
-
-left.disabled=i===0;
-right.disabled=i===order.length-1;
-
-row.append(label,controls);
-
-$('appOrder').appendChild(row);
-
-});
-
-}
-
-renderApps();
-renderAppOrder();
-
-/* İNTERNET ARAMA */
-
-$('search').onsubmit=e=>{
-
-e.preventDefault();
-
-let q=$('query').value.trim();
-
-if(q&&!native('search',q)){
-
-window.open(
-'https://www.google.com/search?q='+
-encodeURIComponent(q),'_blank'
-);
-
-}
-
-};
-
-/* VİDEO KISAYOLLARI */
-
-let slots=[];
-
-for(let i=0;i<4;i++){
-
-slots.push(button($('videos'),'▶',()=>{
-
-if(!native('video',i))
-tell('Video seçimi Android uygulamasında çalışır.');
-
-},'video'));
-
-slots[i].setAttribute('aria-label','Video '+(i+1));
-
-button($('videoSettings'),'Video '+(i+1),()=>{
-
-if(!native('replaceVideo',i))
-tell('Android TV uygulamasını açın.');
-
-});
-
-}
-
-window.setVideoSlot=(i,yes)=>{
-
-if(slots[i]){
-
-slots[i].classList.toggle('saved',yes);
-
-slots[i].textContent=
-yes?'▶ Video '+(i+1):'▶';
-
-}
-
-};
-
-/* YEDİ GALATASARAY TEMASI */
-
 const themes=[
-
-"file_00000000501891f4a997e1d2b2457013.png",
-
-"file_00000000817c9210a12b752245957823.png",
-
-"file_00000000b7dc91f4b4538c399fa76cb0.png",
-
-"file_0000000029ec924394bef09de6c904cb.png",
-
-"file_00000000115092108be93b717b54aa21.png",
-
-"file_000000009eb89210bc7339e8b69e52c8.png",
-
-"file_00000000958c91f4bce2b19ce147a7e4.png"
-
+  "file_00000000501891f4a997e1d2b2457013.png",
+  "file_00000000817c9210a12b752245957823.png",
+  "file_00000000b7dc91f4b4538c399fa76cb0.png",
+  "file_0000000029ec924394bef09de6c904cb.png",
+  "file_00000000115092108be93b717b54aa21.png",
+  "file_000000009eb89210bc7339e8b69e52c8.png",
+  "file_00000000958c91f4bce2b19ce147a7e4.png"
 ];
-
-let selectedTheme=
-themes.includes(get('tv-theme'))
-?get('tv-theme')
-:themes[0];
-
+let selectedTheme=themes.includes(get('tv-theme'))?get('tv-theme'):themes[0];
 let themeRequest=0;
-
-const themeButtons=themes.map((name,i)=>{
-
-let b=button(
-$('themeList'),
-'',
-()=>applyTheme(name),
-'themeChoice'
-);
-
-let img=document.createElement('img');
-img.src=name;
-
-let label=document.createElement('span');
-label.textContent='Tema '+(i+1);
-
-img.onerror=()=>img.style.display='none';
-
-b.append(img,label);
-
-return b;
-
-});
-
-function updateThemeButtons(){
-
-themeButtons.forEach((b,i)=>{
-
-b.setAttribute(
-'aria-pressed',
-String(themes[i]===selectedTheme)
-);
-
-});
-
-}
-
+const themeButtons=themes.map((name,i)=>button($('themeList'),'Tema '+(i+1),()=>applyTheme(name),'themeChoice'));
+function updateThemeButtons(){themeButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(themes[i]===selectedTheme)))}
 function applyTheme(name){
-
 if(!themes.includes(name))return;
-
-let request=++themeRequest;
-
-let img=new Image();
-
-img.onload=()=>{
-
-if(request!==themeRequest)return;
-
-stage.style.backgroundImage='url("'+name+'")';
-
-selectedTheme=name;
-
-put('tv-theme',name);
-
-updateThemeButtons();
-
-};
-
-img.onerror=()=>{
-
-if(request===themeRequest)
-tell('Tema dosyası assets klasöründe bulunamadı.');
-
-};
-
+let request=++themeRequest,img=new Image();
+img.onload=()=>{if(request!==themeRequest)return;stage.style.backgroundImage='url("'+name+'")';selectedTheme=name;put('tv-theme',name);updateThemeButtons()};
+img.onerror=()=>{if(request===themeRequest)tell('Tema dosyası assets klasöründe bulunamadı.')};
 img.src=name;
-
 }
-
-updateThemeButtons();
-
-applyTheme(selectedTheme);
-
-/* TAKVİM VE 24 SAATLİK SAAT */
-
-const fmt=(d,o)=>
-new Intl.DateTimeFormat(
-'tr-TR',
-Object.assign({timeZone:'Europe/Istanbul'},o)
-).format(d);
-
+updateThemeButtons();applyTheme(selectedTheme);
+const fmt=(d,o)=>new Intl.DateTimeFormat('tr-TR',Object.assign({timeZone:'Europe/Istanbul'},o)).format(d);
 function parts(d){
-
 let p={};
-
-new Intl.DateTimeFormat('en-GB',{
-
-timeZone:'Europe/Istanbul',
-year:'numeric',
-month:'numeric',
-day:'numeric',
-hour:'numeric',
-minute:'numeric',
-second:'numeric',
-hourCycle:'h23'
-
-}).formatToParts(d).forEach(x=>
-
-p[x.type]=Number(x.value)
-
-);
-
-return p;
-
+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=Number(x.value));
+return p
 }
-
 let lastDay='';
-
 function calendar(d,p){
-
-let key=p.year+'/'+p.month+'/'+p.day;
-
-if(lastDay===key)return;
-
-lastDay=key;
-
-$('month').textContent=
-fmt(d,{month:'long',year:'numeric'})
-.toLocaleUpperCase('tr-TR');
-
-let g=$('days');
-
-g.textContent='';
-
-function cell(t,c=''){
-
-let s=document.createElement('span');
-
-s.textContent=t;
-s.className=c;
-
-g.appendChild(s);
-
-}
-
-['Pzt','Sal','Çar','Per','Cum','Cmt','Paz']
-.forEach(x=>cell(x,'head'));
-
-let offset=(
-new Date(Date.UTC(p.year,p.month-1,1))
-.getUTCDay()+6
-)%7;
-
+let key=p.year+'/'+p.month+'/'+p.day;if(lastDay===key)return;lastDay=key;
+$('month').textContent=fmt(d,{month:'long',year:'numeric'}).toLocaleUpperCase('tr-TR');
+let g=$('days');g.textContent='';
+function cell(t,c=''){let s=document.createElement('span');s.textContent=t;s.className=c;g.appendChild(s)}
+['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].forEach(x=>cell(x,'head'));
+let offset=(new Date(Date.UTC(p.year,p.month-1,1)).getUTCDay()+6)%7;
 for(let i=0;i<offset;i++)cell('');
-
-let max=new Date(
-Date.UTC(p.year,p.month,0)
-).getUTCDate();
-
-for(let i=1;i<=max;i++)
-cell(i,i===p.day?'today':'');
-
+let max=new Date(Date.UTC(p.year,p.month,0)).getUTCDate();
+for(let i=1;i<=max;i++)cell(i,i===p.day?'today':'');
 }
-
 for(let i=1;i<=24;i++){
-
-let n=document.createElement('span');
-
-let a=i*Math.PI/12;
-
-n.className='num';
-n.textContent=i;
-
-n.style.left=(76+65*Math.sin(a))+'px';
-n.style.top=(76-65*Math.cos(a))+'px';
-
-$('face').appendChild(n);
-
+let n=document.createElement('span'),a=i*Math.PI/12;n.className='num';n.textContent=i;
+n.style.left=(76+65*Math.sin(a))+'px';n.style.top=(76-65*Math.cos(a))+'px';$('face').appendChild(n);
 }
-
-function rotate(id,x){
-
-$(id).style.transform=
-'translateX(-50%) rotate('+x+'deg)';
-
-}
-
+function rotate(id,x){$(id).style.transform='translateX(-50%) rotate('+x+'deg)'}
 const pad=n=>('0'+n).slice(-2);
-
 function tick(){
-
-let d=new Date();
-let p=parts(d);
-
-calendar(d,p);
-
-$('digital').textContent=
-pad(p.hour)+':'+pad(p.minute);
-
-rotate('hour',(p.hour+p.minute/60)*15);
-
-rotate('minute',(p.minute+p.second/60)*6);
-
-rotate('second',p.second*6);
-
-let c=$('countdown');
-
-if(c&&data.next){
-
-let t=new Date(data.next.date)-d;
-
-c.textContent=
-
-!Number.isFinite(t)?'Tarih belirsiz':
-
-t<=0?'Maç zamanı geldi / geçti':
-
-Math.floor(t/86400000)+' gün '+
-Math.floor(t/3600000)%24+' saat '+
-Math.floor(t/60000)%60+' dk kaldı';
-
+let d=new Date(),p=parts(d);calendar(d,p);
+$('digital').textContent=pad(p.hour)+':'+pad(p.minute);
+rotate('hour',(p.hour+p.minute/60)*15);rotate('minute',(p.minute+p.second/60)*6);rotate('second',p.second*6);
+let c=$('countdown');if(c){let t=new Date(data.next.date)-d;c.textContent=!Number.isFinite(t)?'Tarih belirsiz':t<=0?'Maç zamanı geldi / geçti':Math.floor(t/86400000)+' gün '+Math.floor(t/3600000)%24+' saat '+Math.floor(t/60000)%60+' dk kaldı'}
 }
-
-}
-
-/* HAVA DURUMU */
-
-function showTemperature(){
-
-let t=get('temperature');
-
-$('temperature').textContent=
-'☀ '+(t===''?'—':t)+'°';
-
-$('weatherDetail').textContent=
-t===''?'—° / —°':'Elle girilen sıcaklık';
-
-}
-
-async function updateWeather(){
-
-try{
-
-let url=
-'https://api.open-meteo.com/v1/forecast'+
-'?latitude=36.267&longitude=36.567'+
-'&current=temperature_2m,weather_code'+
-'&daily=temperature_2m_max,temperature_2m_min'+
-'&timezone=Europe%2FIstanbul';
-
-let response=await fetch(url);
-
-if(!response.ok)throw Error();
-
-let w=await response.json();
-
-let code=w.current.weather_code;
-
-let icon=code===0?'☀':
-code<=3?'⛅':
-code>=95?'⛈':
-code>=71&&code<=77?'❄':'☁';
-
-$('temperature').textContent=
-icon+' '+Math.round(w.current.temperature_2m)+'°';
-
-$('weatherDetail').textContent=
-Math.round(w.daily.temperature_2m_min[0])+'° / '+
-Math.round(w.daily.temperature_2m_max[0])+'°';
-
-}catch(e){
-
-showTemperature();
-
-if(get('temperature')==='')
-$('weatherDetail').textContent='Veri alınamadı';
-
-}
-
-}
-
-$('refreshWeather').onclick=updateWeather;
-
-$('saveTemp').onclick=()=>{
-
-let t=$('temp').value.trim();
-
-if(t!==''&&(
-!Number.isFinite(Number(t))||
-Number(t)<-60||
-Number(t)>65
-)){
-
-tell('Geçersiz sıcaklık.');
-return;
-
-}
-
-put('temperature',t);
-
-showTemperature();
-
-tell('Sıcaklık kaydedildi.');
-
-};
-
-/* FUTBOL MERKEZİ */
-
-const emptyData={
-
-league:[],
-champions:[],
-recent:[],
-next:null,
-future:[]
-
-};
-
 function valid(a){
-
-return a&&
-
-['league','champions','recent','future']
-.every(k=>Array.isArray(a[k]))&&
-
-a.league.every(r=>Array.isArray(r)&&r.length>=10)&&
-
-a.champions.every(r=>Array.isArray(r)&&r.length>=10)&&
-
-a.recent.every(r=>Array.isArray(r)&&r.length>=4)&&
-
-a.future.every(r=>Array.isArray(r)&&r.length>=3)&&
-
-(
-a.next===null||
-
-(
-a.next&&
-['competition','home','away','date','broadcast']
-.every(k=>typeof a.next[k]==='string')
-)
-
-);
-
+return a&&['league','champions','recent','future'].every(k=>Array.isArray(a[k]))&&
+a.league.every(r=>Array.isArray(r)&&r.length===10)&&a.champions.every(r=>Array.isArray(r)&&r.length===10)&&
+a.recent.every(r=>Array.isArray(r)&&r.length===4)&&a.future.every(r=>Array.isArray(r)&&r.length===3)&&
+a.next&&['competition','home','away','date','broadcast'].every(k=>typeof a.next[k]==='string')
 }
-
-let data=emptyData;
-
-let dataSource='Veri bekleniyor';
-
-try{
-
-let saved=JSON.parse(get('sports-data','null'));
-
-if(valid(saved)&&!saved.example){
-
-data=saved;
-
-dataSource=get('sports-source','Kaydedilmiş veri');
-
-}
-
-}catch(e){}
-
-let mode=get('sports-tab','league')==='match'
-?'match':'league';
-
-function E(v){
-
-return String(v==null?'':v)
-.replace(/[&<>"']/g,c=>({
-
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-
-}[c]));
-
-}
-
-function isGS(name){
-
-return String(name)
-.toLocaleLowerCase('tr-TR')
-.includes('galatasaray');
-
-}
-
-function nearbyTeams(rows){
-
-let sorted=rows.slice().sort(
-(a,b)=>Number(a[0])-Number(b[0])
-);
-
-let index=sorted.findIndex(r=>isGS(r[1]));
-
-if(index<0)return [];
-
-let start=Math.max(
-0,
-Math.min(index-2,sorted.length-5)
-);
-
-return sorted.slice(start,start+5);
-
-}
-
+let data=null;
+let mode=get('sports-tab','league')==='match'?'match':'league';
+function E(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function table(title,rows){
-
-let html=
-'<div class="panel"><h2>'+E(title)+'</h2>';
-
-if(!rows.length){
-
-return html+
-'<div class="empty">Veri bekleniyor</div></div>';
-
+return '<div class="panel"><h2>'+E(title)+'</h2><table><colgroup><col style="width:29px"><col style="width:142px"><col span="8"></colgroup><thead><tr>'+
+['#','Takım','O','G','B','M','AG','YG','AV','P'].map(x=>'<th>'+x+'</th>').join('')+
+'</tr></thead><tbody>'+rows.slice(0,5).map(r=>'<tr class="'+(/galatasaray/i.test(r[1])?'gs':'')+'">'+r.map(x=>'<td>'+E(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
-
-html+='<table><colgroup>'+
-'<col style="width:29px">'+
-'<col style="width:142px">'+
-'<col span="8"></colgroup><thead><tr>';
-
-html+=['#','Takım','O','G','B','M','AG','YG','AV','P']
-.map(x=>'<th>'+x+'</th>').join('');
-
-html+='</tr></thead><tbody>';
-
-rows.slice(0,5).forEach(r=>{
-
-html+='<tr class="'+(isGS(r[1])?'gs':'')+'">';
-
-r.slice(0,10).forEach((v,i)=>{
-
-let logo='';
-
-if(i===1&&r[10]&&
-String(r[10]).startsWith('https://')){
-
-logo='<img style="width:19px;height:19px;object-fit:contain;vertical-align:middle;margin-right:4px" src="'+E(r[10])+'" alt="">';
-
-}
-
-html+='<td>'+logo+E(v)+'</td>';
-
-});
-
-html+='</tr>';
-
-});
-
-return html+'</tbody></table></div>';
-
-}
-
 function render(){
-
-$('matchTab').classList.toggle(
-'active',mode==='match'
-);
-
-$('leagueTab').classList.toggle(
-'active',mode==='league'
-);
-
-$('dataStatus').textContent=dataSource;
-
+$('matchTab').classList.toggle('active',mode==='match');$('leagueTab').classList.toggle('active',mode==='league');
+if(!data){$('sportsBody').textContent='Maç bilgileri alınıyor…';return}
 if(mode==='league'){
-
-let top=data.league.slice().sort(
-(a,b)=>Number(a[0])-Number(b[0])
-).slice(0,5);
-
-$('sportsBody').innerHTML=
-
-table('SÜPER LİG · İLK 5',top)+
-
-table('ŞAMPİYONLAR LİGİ',
-nearbyTeams(data.champions));
-
+$('sportsBody').innerHTML=table('SÜPER LİG · İLK 5',data.league)+table('ŞAMPİYONLAR LİGİ',data.champions);
 }else{
-
-let html='<h3 class="matchHead">SON 3 MAÇ</h3>';
-
-html+=data.recent.slice(0,3).map(r=>
-
-'<div class="match">'+
-'<span>'+E(r[0])+'</span>'+
-'<b>'+E(r[1])+'</b>'+
-'<b class="score">'+E(r[2])+'</b>'+
-'<b>'+E(r[3])+'</b></div>'
-
-).join('');
-
-if(!data.recent.length){
-
-html+='<div class="empty">Maç sonucu bekleniyor</div>';
-
+let n=data.next;let date=Number.isFinite(Date.parse(n.date))?fmt(new Date(n.date),{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):(n.dateLabel||'Tarih belirsiz');
+$('sportsBody').innerHTML='<h3 class="matchHead">SON 3 MAÇ</h3>'+
+data.recent.slice(0,3).map(r=>'<div class="match"><span>'+E(r[0])+'</span><b>'+E(r[1])+'</b><b class="score">'+E(r[2])+'</b><b>'+E(r[3])+'</b></div>').join('')+
+'<div class="next"><small>SIRADAKİ MAÇ · '+E(n.competition)+'</small><strong>'+E(n.home)+' – '+E(n.away)+'</strong><small>'+E(date)+(n.broadcast&&n.broadcast!=='—'?' · Yayın: '+E(n.broadcast):'')+'</small><div id="countdown"></div></div><h3 class="matchHead">SONRAKİ 3 MAÇ</h3>'+
+data.future.slice(0,3).map(r=>'<div class="future"><span>'+E(r[0])+'</span><b>'+E(r[1])+'</b><small>'+E(r[2])+'</small></div>').join('');
 }
-
-let n=data.next;
-
-if(n){
-
-let date=Number.isFinite(Date.parse(n.date))?
-
-fmt(new Date(n.date),{
-day:'numeric',
-month:'long',
-hour:'2-digit',
-minute:'2-digit'
-}):
-
-'Tarih belirsiz';
-
-html+='<div class="next">'+
-
-'<small>SIRADAKİ MAÇ · '+E(n.competition)+'</small>'+
-
-'<strong>'+E(n.home)+' – '+E(n.away)+'</strong>'+
-
-'<small>'+E(date)+' · Yayın: '+E(n.broadcast)+'</small>'+
-
-'<div id="countdown"></div></div>';
-
-}else{
-
-html+='<div class="next">'+
-'<small>SIRADAKİ MAÇ</small>'+
-'<strong>Galatasaray</strong>'+
-'<small>Maç bilgisi bekleniyor</small></div>';
-
+tick()
 }
-
-html+='<h3 class="matchHead">SONRAKİ 3 MAÇ</h3>';
-
-html+=data.future.slice(0,3).map(r=>
-
-'<div class="future">'+
-'<span>'+E(r[0])+'</span>'+
-'<b>'+E(r[1])+'</b>'+
-'<small>'+E(r[2])+'</small></div>'
-
-).join('');
-
-$('sportsBody').innerHTML=html;
-
-}
-
-tick();
-
-}
-
-$('matchTab').onclick=()=>{
-
-mode='match';
-put('sports-tab',mode);
-render();
-
-};
-
-$('leagueTab').onclick=()=>{
-
-mode='league';
-put('sports-tab',mode);
-render();
-
-};
-
-/* FUTBOL VERİSİNİ YENİLE */
-
-async function refreshSports(){
-
-let url=get('sports-url');
-
-if(!url){
-
-tell('Futbol veri bağlantısı henüz ayarlanmadı.');
-return;
-
-}
-
-try{
-
-let response=await fetch(url,{cache:'no-store'});
-
-if(!response.ok)throw Error();
-
-let result=await response.json();
-
-if(!valid(result)||result.example)throw Error();
-
-data=result;
-
-dataSource='Güncelleme: '+fmt(new Date(),{
-hour:'2-digit',
-minute:'2-digit'
-});
-
-put('sports-data',JSON.stringify(data));
-put('sports-source',dataSource);
-
-render();
-
-}catch(e){
-
-$('dataStatus').textContent=
-dataSource+' · Bağlantı kurulamadı';
-
-tell('Futbol verisi alınamadı.');
-
-}
-
-}
-
-$('saveSportsUrl').onclick=()=>{
-
-let url=$('sportsUrl').value.trim();
-
-if(url&&!url.startsWith('https://')){
-
-tell('HTTPS adresi girin.');
-return;
-
-}
-
-put('sports-url',url);
-
-if(url)refreshSports();
-
-};
-
-$('refreshSports').onclick=refreshSports;
-
-$('saveData').onclick=()=>{
-
-try{
-
-let a=JSON.parse($('dataEdit').value);
-
-if(!valid(a))throw Error();
-
-a.example=false;
-
-data=a;
-
-dataSource='Elle kaydedilen futbol verisi';
-
-put('sports-data',JSON.stringify(a));
-
-put('sports-source',dataSource);
-
-render();
-
-tell('Futbol verisi kaydedildi.');
-
-}catch(e){
-
-tell('JSON biçimi hatalı.');
-
-}
-
-};
-
-/* AYARLAR */
-
+$('matchTab').onclick=()=>{mode='match';put('sports-tab',mode);render()};
+$('leagueTab').onclick=()=>{mode='league';put('sports-tab',mode);render()};
 function openSettings(){
-
 updateThemeButtons();
-
-$('temp').value=get('temperature');
-
-$('sportsUrl').value=get('sports-url');
-
-$('dataEdit').value=JSON.stringify(data,null,2);
-
-$('settings').classList.add('open');
-
-$('closeSettings').focus();
-
+$('settings').classList.add('open');$('shortcutSettings').focus();
 }
-
-function closeSettings(){
-
-$('settings').classList.remove('open');
-
-$('nav').lastElementChild.focus();
-
-}
-
-window.closeSettingsIfOpen=()=>{
-
-if($('settings').classList.contains('open')){
-
-closeSettings();
-return true;
-
-}
-
-return false;
-
-};
-
+function closeSettings(){$('settings').classList.remove('open');$('nav').lastElementChild.focus()}
+window.closeSettingsIfOpen=()=>{if($('settings').classList.contains('open')){closeSettings();return true}return false};
 $('closeSettings').onclick=closeSettings;
-
-$('deviceSettings').onclick=()=>{
-
-if(!native('settings'))
-
-tell('Cihaz ayarları Android uygulamasından açılır.');
-
-};
-
-/* KUMANDA KONTROLÜ */
-
+$('shortcutSettings').onclick=()=>{closeSettings();if(window.openAppShortcuts)window.openAppShortcuts()};
+$('homeSettings').onclick=()=>{if(!native('setHomeLauncher'))tell('Bu işlem Android TV sürümünde çalışır.')};
+$('deviceSettings').onclick=()=>{if(!native('settings'))tell('Cihaz ayarları Android uygulamasından açılır.')};
 document.addEventListener('keydown',e=>{
-
-if(e.key==='Escape'&&window.closeSettingsIfOpen()){
-
-e.preventDefault();
-return;
-
-}
-
-if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight']
-.includes(e.key))return;
-
-let cur=document.activeElement;
-
-if(
-['INPUT','TEXTAREA'].includes(cur.tagName)&&
-['ArrowLeft','ArrowRight'].includes(e.key)
-)return;
-
+if(e.key==='Escape'&&window.closeSettingsIfOpen()){e.preventDefault();return}
+if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+let cur=document.activeElement;if(['INPUT','TEXTAREA'].includes(cur.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key))return;
 let modal=$('settings').classList.contains('open');
-
-let list=Array.from(
-
-(modal?$('settings'):stage)
-.querySelectorAll('button,input,textarea')
-
-).filter(x=>
-
-!x.disabled&&
-x.getClientRects().length&&
-(modal||!x.closest('#settings'))
-
-);
-
-if(!list.includes(cur)){
-
-if(list[0])list[0].focus();
-
-e.preventDefault();
-return;
-
-}
-
-let a=cur.getBoundingClientRect();
-
-let cx=a.left+a.width/2;
-let cy=a.top+a.height/2;
-
-let best=null;
-let min=Infinity;
-
+let list=Array.from((modal?$('settings'):stage).querySelectorAll('button,input,textarea')).filter(x=>x.getClientRects().length&&(modal||!x.closest('#settings')));
+if(!list.includes(cur)){if(list[0])list[0].focus();e.preventDefault();return}
+let a=cur.getBoundingClientRect(),cx=a.left+a.width/2,cy=a.top+a.height/2,best=null,min=Infinity;
 list.forEach(b=>{
-
-if(b===cur)return;
-
-let r=b.getBoundingClientRect();
-
-let dx=r.left+r.width/2-cx;
-
-let dy=r.top+r.height/2-cy;
-
-let along=
-
-e.key==='ArrowRight'?dx:
-
-e.key==='ArrowLeft'?-dx:
-
-e.key==='ArrowDown'?dy:-dy;
-
-let cross=
-
-e.key==='ArrowRight'||
-e.key==='ArrowLeft'?
-
-Math.abs(dy):Math.abs(dx);
-
-if(along>4&&along+cross*3<min){
-
-min=along+cross*3;
-best=b;
-
-}
-
+if(b===cur)return;let r=b.getBoundingClientRect(),dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy;
+let along=e.key==='ArrowRight'?dx:e.key==='ArrowLeft'?-dx:e.key==='ArrowDown'?dy:-dy;
+let cross=e.key==='ArrowRight'||e.key==='ArrowLeft'?Math.abs(dy):Math.abs(dx);
+if(along>4&&along+cross*3<min){min=along+cross*3;best=b}
 });
-
-if(best){
-
-e.preventDefault();
-best.focus();
-
-}
-
+if(best){e.preventDefault();best.focus()}
 });
+render();setInterval(tick,1000);
+requestAnimationFrame(()=>$('nav').firstElementChild.focus());
+(function(){
+  'use strict';
+  const host=document.getElementById('apps'), storage='mamir.apps.favorites.v2';
+  let items=[],installed=[],offset=0,picker=null,returnFocus=5,loading=false;
+  try{const v=JSON.parse(localStorage.getItem(storage)||'[]');if(Array.isArray(v))items=v.filter(a=>a&&typeof a.pkg==='string'&&typeof a.name==='string');}catch(e){}
+  const save=()=>{try{localStorage.setItem(storage,JSON.stringify(items))}catch(e){}};
+  const maxOffset=()=>Math.max(0,items.length-5);
+  function clamp(){offset=Math.max(0,Math.min(offset,maxOffset()))}
+  function appIcon(a){const i=document.createElement('img');i.alt='';i.className='installedIcon';if(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(a.icon||''))i.src=a.icon;return i}
+  let cells=[];
+  for(let i=0;i<6;i++){
+    const b=document.createElement('button');b.className='app mamirTile';b.dataset.appslot=i;
+    b.addEventListener('click',()=>{const a=i<5?items[offset+i]:null;if(a){if(!native('launchInstalledApp',a.pkg))tell('Bu işlem televizyonda çalışır.')}else openPicker(i)});
+    host.appendChild(b);cells.push(b);
+  }
+  function paint(){
+    clamp();
+    cells.forEach((b,i)=>{
+      b.textContent='';
+      const a=i<5?items[offset+i]:null;
+      if(a){b.append(appIcon(a));const s=document.createElement('span');s.textContent=a.name;b.append(s);b.setAttribute('aria-label',a.name)}
+      else{const s=document.createElement('b');s.textContent='+';b.append(s);b.setAttribute('aria-label','Uygulama ekle');}
+      b.classList.toggle('mamirPlus',!a);
+    });
+  }
+  function shift(dir){offset+=dir;clamp();paint()}
+  function closePicker(){
+    if(!picker)return false;picker.remove();picker=null;cells[returnFocus].focus();return true;
+  }
+  function populate(){
+    if(!picker)return;
+    const list=picker.querySelector('.mamirAppList');list.textContent='';
+    if(loading){list.textContent='Yüklü uygulamalar açılıyor…';return}
+    if(!installed.length){list.textContent='Açılabilir uygulama bulunamadı.';return}
+    installed.forEach(a=>{
+      const b=document.createElement('button');b.className='mamirPickRow';b.append(appIcon(a));
+      const n=document.createElement('span');n.textContent=a.name;b.append(n);
+      const action=document.createElement('strong');const index=items.findIndex(x=>x.pkg===a.pkg);
+      action.textContent=index<0?'Ekle':'Kaldır';b.append(action);
+      b.onclick=()=>{
+        const old=items.findIndex(x=>x.pkg===a.pkg);
+        if(old<0){items.push(a);offset=maxOffset()}
+        else items.splice(old,1);
+        save();paint();populate();
+        const all=Array.from(list.querySelectorAll('button'));const replacement=all.find(x=>x.dataset.pkg===a.pkg);if(replacement)replacement.focus();
+      };
+      b.dataset.pkg=a.pkg;list.append(b);
+    });
+  }
+  function openPicker(i){
+    if(picker)return;
+    returnFocus=i;loading=true;picker=document.createElement('div');picker.id='mamirAppPicker';picker.setAttribute('role','dialog');picker.setAttribute('aria-label','Uygulamalar');
+    const panel=document.createElement('div');panel.className='mamirAppPanel';
+    const head=document.createElement('div');head.className='mamirAppHead';const title=document.createElement('strong');title.textContent='Uygulamalar';head.append(title);
+    const close=document.createElement('button');close.textContent='Kapat';close.onclick=closePicker;head.append(close);panel.append(head);
+    const list=document.createElement('div');list.className='mamirAppList';panel.append(list);picker.append(panel);document.getElementById('stage').append(picker);
+    populate();close.focus();
+    if(!native('listInstalledApps')){loading=false;list.textContent='Yüklü uygulamalar yalnızca Android TV sürümünde gösterilir.'}
+  }
+  window.openAppShortcuts=()=>openPicker(5);
+  window.MamirInstalledApps=function(raw){
+    try{
+      const all=typeof raw==='string'?JSON.parse(raw):raw;
+      if(!Array.isArray(all))throw Error();
+      installed=all.filter(a=>a&&typeof a.pkg==='string'&&typeof a.name==='string');
+      const byPackage=new Map(installed.map(a=>[a.pkg,a]));items=items.map(a=>byPackage.get(a.pkg)||a);save();paint();
+    }catch(e){installed=[]}
+    loading=false;populate();
+  };
+  const oldBack=window.closeSettingsIfOpen;
+  window.closeSettingsIfOpen=()=>closePicker()||(typeof oldBack==='function'&&oldBack());
+  document.addEventListener('keydown',e=>{
+    let c=document.activeElement;
+    if(picker){
+      if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();e.stopImmediatePropagation();closePicker();return}
+      if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;
+      e.preventDefault();e.stopImmediatePropagation();
+      const bs=Array.from(picker.querySelectorAll('button')), current=bs.indexOf(c), dir=['ArrowDown','ArrowRight'].includes(e.key)?1:-1;
+      if(bs.length)bs[Math.min(bs.length-1,Math.max(0,current+dir))].focus();
+      return;
+    }
+    if(!cells.includes(c)||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    const i=cells.indexOf(c);e.preventDefault();e.stopImmediatePropagation();
+    if(e.key==='ArrowRight'){
+      if(i<5)cells[i+1].focus();
+      else shift(1);
+    }else{
+      if(i>0)cells[i-1].focus();
+      else shift(-1);
+    }
+  },true);
+  let touchX=null;
+  host.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+  host.addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>30)shift(dx<0?1:-1)},{passive:true});
+  host.addEventListener('wheel',e=>{if(e.deltaX||e.shiftKey){e.preventDefault();shift((e.deltaX||e.deltaY)>0?1:-1)}},{passive:false});
+  paint();
+})();
+// MAMİR TV: mevcut index.html'nin son script'inden sonra yüklenir.
+// Yayın URL'si depo kesinleştirilince build sırasında atanmalıdır.
+(function () {
+  'use strict';
+  const cacheKey='mamir.sports.auto.v1';
+  const url='https://raw.githubusercontent.com/mamirplay/mamir-tv-launcher/sports-data/mamir-sports.json';
+  function loadCache(){
+    try { const x=JSON.parse(localStorage.getItem(cacheKey)); return x && valid(x) && !x.example ? x : null; }
+    catch(e){ return null; }
+  }
+  let saved=loadCache();
+  let busy=false, timer=null;
+  function setStatus(message){
+    // Kullanıcının onayladığı sade görünüm: altta teknik bilgiler yok.
+    const status=document.getElementById('dataStatus') || document.getElementById('modeLabel');
+    if(status) status.style.display='none';
+    if(!saved && message){
+      const body=document.getElementById('sportsBody') || document.getElementById('sportBody');
+      if(body){body.textContent=message;}
+    }
+  }
+  function looksValid(x){
+    return x && x.example===false && typeof x.updatedAt==='string' &&
+      Number.isFinite(Date.parse(x.updatedAt)) &&
+      valid(x) && x.recent.length>=3 && x.league.length>=5 && x.champions.length>=1;
+  }
+  function paint(x){
+    data=x;
+    saved=x;
+    try{localStorage.setItem(cacheKey,JSON.stringify(x));}catch(e){}
+    render();setStatus('');
+  }
+  function fail(){
+    busy=false;clearTimeout(timer);
+    if(!saved) setStatus('Maç bilgileri şu anda alınamıyor.');
+  }
+  window.MamirSportsReceive=function(raw){
+    busy=false;clearTimeout(timer);
+    try{
+      const x=typeof raw==='string'?JSON.parse(raw):raw;
+      if(!looksValid(x)) throw Error('Geçersiz veri');
+      if(saved && Date.parse(x.updatedAt)<Date.parse(saved.updatedAt))return;
+      paint(x);
+    }catch(e){fail();}
+  };
+  window.MamirSportsError=fail;
+  async function refresh(){
+    if(busy)return;
+    if(!/^https:\/\/(raw\.githubusercontent\.com)\/[^\s]+\/sports-data\/mamir-sports\.json$/.test(url)){fail();return;}
+    busy=true;
+    timer=setTimeout(fail,30000);
+    try{
+      if(window.Mamir && typeof window.Mamir.sportsFeed==='function'){
+        window.Mamir.sportsFeed(url);return;
+      }
+      const response=await fetch(url,{cache:'no-store'});
+      if(!response.ok)throw Error('HTTP');
+      window.MamirSportsReceive(await response.text());
+    }catch(e){fail();}
+  }
+  // Eski dosyanın deneme verisini yeni otomatik veri gibi göstermeyin.
+  const originalRender=render;
+  render=function(){
+    originalRender();
+    setStatus(saved?'':'Maç bilgileri şu anda alınamıyor.');
+  };
+  if(saved)paint(saved);else setStatus('Maç bilgileri alınıyor…');
+  refresh();
+  setInterval(refresh, 10*60*1000);
+  window.addEventListener('online', refresh);
+})();
 
-/* UYGULAMAYI BAŞLAT */
-
-showTemperature();
-
-render();
-
-updateWeather();
-
-if(get('sports-url'))refreshSports();
-
-setInterval(tick,1000);
-
-setInterval(updateWeather,900000);
-
-setInterval(()=>{
-
-if(get('sports-url'))refreshSports();
-
-},600000);
-
-requestAnimationFrame(()=>{
-
-$('nav').firstElementChild.focus();
-
-});
-
+(function(){
+  const url='https://api.open-meteo.com/v1/forecast?latitude=36.26791&longitude=36.56747&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FIstanbul&forecast_days=1';
+  const key='mamir.weather.v1';
+  function display(a){
+    if(!a||!a.current||!Number.isFinite(a.current.temperature_2m))return false;
+    let t=a.current.temperature_2m, c=a.current.weather_code;
+    let symbol=c===0?'☀':c<=3?'☁':c>=71&&c<=77?'❄':c>=51?'☂':'☁';
+    $('temperature').textContent=symbol+' '+Math.round(t)+'°';
+    const min=a.daily?.temperature_2m_min?.[0], max=a.daily?.temperature_2m_max?.[0];
+    $('weatherDetail').textContent=Number.isFinite(min)&&Number.isFinite(max)?Math.round(min)+'° / '+Math.round(max)+'°':'';
+    return true;
+  }
+  try{display(JSON.parse(get(key,'null')))}catch(e){}
+  window.MamirWeatherReceive=raw=>{try{const a=typeof raw==='string'?JSON.parse(raw):raw;if(display(a))put(key,JSON.stringify(a))}catch(e){}};
+  async function update(){
+    if(window.Mamir&&typeof Mamir.weatherFeed==='function'){Mamir.weatherFeed();return}
+    try{const r=await fetch(url);if(r.ok)MamirWeatherReceive(await r.json())}catch(e){}
+  }
+  update();setInterval(update,1800000);
+})();
 </script>
 </body>
 </html>
